@@ -1,0 +1,159 @@
+% arara: clean: { extensions: ['aux', 'bbl', 'blg', 'brf', 'log', 'out', 'pdf'] }
+% arara: lualatex
+% arara: bibtex
+% arara: lualatex
+% arara: lualatex
+% arara: clean: { extensions: ['aux', 'bbl', 'blg', 'brf', 'log', 'out'] }
+% !TeX document-id = {4a66a092-a797-425f-b588-c0b0f6bcb4d3}
+% !TeX TXS-program:compile = txs:///lualatex | txs:///bibtex | txs:///lualatex | txs:///lualatex | txs:///view
+%------------------------------------------------------------------------
+%  TEMPLATE FOR ABSTRACT SUBMISSION
+%  VIII International Meeting in Mathematical Sciences (IMMS)
+%------------------------------------------------------------------------
+
+% English:
+% This file will be compiled automatically.
+% Please DO NOT alter the preamble (Sections I and II).
+% Complete only the title, author metadata, abstract text, and references.
+
+% Español:
+% Este archivo será procesado automáticamente.
+% Por favor NO modifique el preámbulo (Secciones I y II).
+% Complete únicamente el título, datos de los autores, resumen y referencias.
+
+%------------------------------------------------------------------------
+%  I. PREAMBLE (DO NOT EDIT / NO MODIFICAR)
+%------------------------------------------------------------------------
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish,english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+
+\usepackage[margin=3cm]{geometry}
+
+%\renewenvironment{abstract}{%
+%	\section*{\abstractname}%
+%}{}
+
+\usepackage[affil-it]{authblk}
+
+\usepackage[
+	backref=page,
+	colorlinks=true,
+	urlcolor=blue,
+	linkcolor=blue,
+	anchorcolor=black,
+	citecolor=blue
+]{hyperref}
+
+% Remove page numbers for compilation merging
+\pagenumbering{gobble}
+
+%------------------------------------------------------------------------
+%  II. AUTHOR COMMANDS & METADATA
+%------------------------------------------------------------------------
+% Please include ONLY necessary custom commands here if needed.
+% Por favor, incluya SOLO los comandos personalizados estrictamente necesarios.
+
+\newcommand{\MVAt}{{\usefont{U}{mvs}{m}{n}\symbol{`@}}}
+
+\usepackage{filecontents}
+\begin{filecontents}[overwrite]{\jobname.bib}
+@book{Toro2024,
+	author    = {Toro, Eleuterio F.},
+	title     = {Computational Algorithms for Shallow Water Equations},
+	year      = {2024},
+	publisher = {Springer Nature Switzerland},
+	address   = {Cham},
+	isbn      = {978-3-031-61395-1},
+	doi       = {10.1007/978-3-031-61395-1}
+}
+@article{Toro2003,
+	author  = {V\'{a}zquez-Cend\'{o}n, Elena and Toro, Eleuterio},
+	title   = {Exact solution of some hyperbolic systems with source terms},
+	journal = {Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+	year    = {2003},
+	volume  = {459},
+	pages   = {263--271},
+	doi     = {10.1098/rspa.2002.0987}
+}
+@book{LeVeque2020,
+	author    = {Ketcheson, David I. and LeVeque, Randall J. and del Razo, Mauricio J.},
+	title     = {Riemann Problems and Jupyter Solutions},
+	publisher = {Society for Industrial and Applied Mathematics},
+	year      = {2020},
+	address   = {Philadelphia, PA}
+}
+\end{filecontents}
+\bibliographystyle{IEEEtran}
+
+% -- TITLE / TÍTULO --
+\title{Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations}
+
+% -- AUTHORS / AUTORES --
+
+\author[1]{Matihus Alberth Molina Larios~\thanks{\href{mailto:matihus.molina@unmsm.edu.pe}{\texttt{matihus.molina\MVAt unmsm.edu.pe}}}}
+\author[2]{Carlos Alonso Aznarán Laos~\thanks{\href{mailto:caznaranl@uni.pe}{\texttt{caznaranl\MVAt uni.pe}}}}
+\affil[1]{Facultad de Ciencias Matemáticas, Universidad Nacional Mayor de San Marcos, Perú}
+\affil[2]{Facultad de Ciencias, Universidad Nacional de Ingeniería, Perú}
+
+\date{} % DO NOT EDIT / NO MODIFICAR
+
+%------------------------------------------------------------------------
+%  III. DOCUMENT CONTENT
+%------------------------------------------------------------------------
+\begin{document}
+	
+	% Un-comment the line below if your abstract is written in Spanish / Descomente la siguiente línea si su resumen está escrito en español:
+	%\selectlanguage{spanish}
+	
+	% Header Info (DO NOT EDIT / NO MODIFICAR)
+	\begin{flushleft}
+		\bfseries\footnotesize
+		First International Symposium on Nonlinear Analysis and Differential Equations\\
+		Lima, Perú\\
+		December 14--15, 2026
+	\end{flushleft}
+	
+	{\let\newpage\relax\maketitle}
+	\vspace*{-1cm}
+\begin{abstract}
+The one-dimensional Saint--Venant equations
+model long waves in shallow water. We study their linearization about a
+constant depth $H>0$ and zero background velocity,
+\[
+  \mathbf Q_t+\mathbf A\mathbf Q_x=0,\qquad
+  \mathbf Q=(\eta,v)^\top,\qquad
+  \mathbf A=\begin{pmatrix}0&H\\g&0\end{pmatrix},
+\]
+where $\eta$ is the free-surface displacement, $v$ the depth-averaged
+velocity, and $g$ gravitational acceleration~\cite{Toro2024}.
+For Riemann initial data
+$\mathbf Q_L$ and $\mathbf Q_R$ separated at $x=x_0$, the eigenvalues of
+$\mathbf A$ are $\lambda_{1,2}=\mp a$, where $a=\sqrt{gH}$, with right
+eigenvectors $\mathbf r_{1,2}=(1,\mp a/H)^\top$. The jump decomposes as
+$\mathbf Q_R-\mathbf Q_L=\delta_1\mathbf r_1+\delta_2\mathbf r_2$,
+yielding a unique bounded self-similar weak solution with two waves and
+intermediate state
+\[
+  \eta^*=\frac{\eta_L+\eta_R}{2}-\frac{H}{2a}(v_R-v_L),\qquad
+  v^*=\frac{v_L+v_R}{2}-\frac{a}{2H}(\eta_R-\eta_L).
+\]
+The solution follows from diagonalization of the strictly hyperbolic
+constant-coefficient system~\cite{LeVeque2020}.
+For the nonlinear Saint--Venant equations, the invariants across left- and right-going simple rarefactions are $u+2\sqrt{gh}$ and $u-2\sqrt{gh}$, respectively. In the linearized
+system these reduce to $v+(a/H)\eta$ and $v-(a/H)\eta$, transported along
+the characteristics $x-at$ and $x+at$. This distinction identifies the
+model to which each invariant applies~\cite{Toro2024,Toro2003}.
+For $H=10\,\mathrm{m}$, $g=9.8\,\mathrm{m/s^2}$, $x_0=500\,\mathrm{m}$,
+$(\eta_L,\eta_R)=(1.0,0.1)\,\mathrm{m}$, and $v_L=v_R=0$, the exact
+solution has $(\eta^*,v^*)=(0.55\,\mathrm{m},0.4455\,\mathrm{m/s})$.
+At $t=25\,\mathrm{s}$ its wave fronts lie at approximately $252.5$ and
+$747.5\,\mathrm{m}$. These profiles illustrate the analytical solution
+and the propagation of the two characteristic waves~\cite{LeVeque2020}.
+\end{abstract}
+	
+\bibliography{\jobname}
+\end{document}
