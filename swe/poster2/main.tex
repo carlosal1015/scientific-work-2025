@@ -1,0 +1,419 @@
+% !TeX document-id = {4a66a092-a797-425f-b588-c0b0f6bcb4d3}
+% !TeX TXS-program:compile = txs:///lualatex | txs:///biber | txs:///lualatex | txs:///lualatex | txs:///view
+% arara: lualatex
+% arara: biber
+% arara: lualatex
+% arara: lualatex
+\documentclass[
+    landscape,
+    paperwidth=48in,
+    paperheight=36in,
+    fontscale=0.3
+]{baposter}
+
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage[per-mode=symbol]{siunitx}
+\usepackage{diffcoeff}
+\usepackage[intlimits]{mathtools}
+\usepackage{nicematrix}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\selectcolormodel{rgb}
+\usepackage{tcolorbox}
+\usepackage[vlined]{algorithm2e}
+\usepackage[
+    citestyle=numeric,
+    style=numeric,
+    backend=biber,
+]{biblatex}
+\addbibresource{references.bib}
+\AtEveryBibitem{\clearfield{doi}}
+
+\setlength{\algomargin}{0pt}
+
+\setlist[itemize]{leftmargin=*,nosep}
+\setlength{\columnsep}{0.7em}
+\setlength{\columnseprule}{0mm}
+
+\setlist[enumerate]{leftmargin=2.3em,nosep}
+\setlength{\columnsep}{0.5em}
+\setlength{\columnseprule}{0mm}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\newcommand{\highlight}[2][yellow]{\mathchoice%
+  {\colorbox{#1}{$\displaystyle#2$}}%
+  {\colorbox{#1}{$\textstyle#2$}}%
+  {\colorbox{#1}{$\scriptstyle#2$}}%
+  {\colorbox{#1}{$\scriptscriptstyle#2$}}}%
+
+\definecolor{ctitle}{HTML}{FFFFFF}
+\definecolor{brandburgundy}{RGB}{141, 19, 28}
+\definecolor{imptext}{RGB}{103, 65, 136}
+\definecolor{rowcolor}{RGB}{209, 233, 246}
+\definecolor{subtitlecolor}{RGB}{11, 47, 159}
+\definecolor{mathcolor}{HTML}{F2D1B3}
+
+\difdef {f,fp,s,sp} {|}{
+    outer-Ldelim =\left.,
+    outer-Rdelim=\right|,
+    sub-nudge=0mu
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\begin{poster}{
+    grid=false,
+    columns=100,
+    colspacing=0.7em,
+    headerColorOne=brandburgundy,
+    borderColor=brandburgundy,
+    textborder=faded,
+    headerborder=open,
+    headershape=roundedright,
+    headershade=plain,
+    background=none,
+    bgColorOne=cyan!10!white,
+    headerheight=0.15\textheight}
+    {
+    \makebox[0.01\textwidth]{}
+    \includegraphics[width=0.08\linewidth]{logo/escudouni}\hspace{.5cm}
+    \includegraphics[width=0.08\linewidth]{logo/logounmsmcolor}
+    }
+    {
+    \color{brandburgundy}\Huge\bf
+    Linearized Saint-Venant Equations: \\[0.2em]\huge
+    The Riemann Problem and Characteristic Invariants
+    }
+    {
+    \vspace{0.2em}\Large Carlos Alonso Aznarán Laos$^{1}$
+    \enspace Matihus Alberth Molina Larios$^{2}$ \\[0.1em]
+    {$^1$Facultad de Ciencias, Universidad Nacional de Ingeniería \\[0.1em]
+    \enspace$^2$Facultad de Ciencias Matemáticas, Universidad Nacional Mayor de San Marcos
+    }
+    }
+    {
+    \makebox[0.01\textwidth]{}
+    \includegraphics[height=0.12\textheight,keepaspectratio]{logo}\hspace{0.3cm}%
+    \raisebox{\dimexpr0.06\textheight-1.8cm\relax}{\includegraphics[width=3.6cm]{qrcode.pdf}}
+    }
+
+    \headerbox{\bf\color{ctitle}From 2D Flow to the Saint-Venant Model}{name=model,column=0,row=0,span=29,height=0.45}{
+        \setlength{\abovedisplayskip}{1pt}
+        \setlength{\belowdisplayskip}{1pt}
+
+        \textbf{Goal:}\small~Solve the flat-bed, linearized
+        Saint-Venant Riemann problem.\normalsize
+
+        \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \begin{center}
+            \includegraphics[width=0.95\linewidth]{figs/flat_bottom_geometry}
+        \end{center}
+        \vspace*{-\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \textbf{2D incompressible Euler}\small~in the $\left(x,z\right)$
+        plane:\normalsize
+
+        \begin{minipage}[c]{0.15\linewidth}
+            \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+            \begin{align*}
+                \diffp{u}{x}+
+                \diffp{w}{z}  & =
+                0.                           \\
+                \diffp{u}{t}+
+                u\diffp{u}{x}+
+                w\diffp{u}{z} & =
+                -\frac{1}{\rho}\diffp{p}{x}. \\
+                \diffp{w}{t}+
+                u\diffp{w}{x}+
+                w\diffp{w}{z} & =
+                -\frac{1}{\rho}\diffp{p}{z}-g.
+            \end{align*}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.5\linewidth}
+            \textbf{Long waves:}\small~$\frac{H}{L}\ll 1$.
+
+            \begin{itemize}
+                \item
+
+                      $H$ is the reference depth.\\[-1em]
+
+                \item
+
+                      $L$ a horizontal length scale.\\[-1em]
+
+                \item
+
+                      $p=p_{\text{atm}}+\rho g\left(h-z\right)$ is the \\
+                      hydrostatic pressure.\normalsize
+            \end{itemize}
+        \end{minipage}
+
+        \begin{definition}[Flat-bed Saint-Venant system~\cite{Toro2024}]
+            \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+            \begin{equation}\label{eq:saint-venant}
+                \diffp{Q}{t}+
+                \diffp*{F\left(Q\right)}{x}=
+                0,\quad
+                Q=
+                \begin{bNiceMatrix}
+                    h \\
+                    hu
+                \end{bNiceMatrix}\quad
+                F\left(Q\right)=
+                \begin{bNiceMatrix}
+                    hu \\
+                    hu^{2}+
+                    \frac{1}{2}
+                    gh^{2}
+                \end{bNiceMatrix}.
+            \end{equation}
+        \end{definition}
+
+        \textbf{Contribution:}\small~We connect the exact linear
+        Riemann solution with the nonlinear wave structure.
+    }
+    \headerbox{\bf\color{ctitle}Nonlinear Wave Structure}{name=nonlinear,column=29,row=0,span=42,height=0.45}{
+        \setlength{\abovedisplayskip}{3pt}
+        \setlength{\belowdisplayskip}{3pt}
+
+        \small The nonlinear Saint-Venant flux determines the wave speeds
+        and wave families:
+        \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \begin{equation*}\normalsize
+            DF\left(Q\right)=
+            \begin{bNiceMatrix}
+                0        & 1  \\
+                gh-u^{2} & 2u
+            \end{bNiceMatrix},\quad
+            \lambda_{1,2}=
+            u\mp\sqrt{gh},\quad
+            r_{1,2}=
+            \begin{bNiceMatrix}
+                1 \\
+                \lambda_{1,2}
+            \end{bNiceMatrix}.
+        \end{equation*}
+        For $h,g>0$, the speeds are real and distinct: Saint-Venant
+        is strictly hyperbolic.
+
+        \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+            \begin{definition}[Hugoniot locus]
+                For a fixed state $Q_{0}$, the Hugoniot locus is the set of
+                states $Q$ for which some speed $s$ satisfies
+                \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+                \begin{equation*}
+                    F\left(Q\right)-
+                    F\left(Q_{0}\right)=
+                    s\left(Q-Q_{0}\right).
+                \end{equation*}
+                Entropy conditions select admissible shocks.
+            \end{definition}
+            \centering
+            \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+            \includegraphics[width=\linewidth]{figs/rarefaction_hugoniot_phase_plane}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+            \begin{definition}[Riemann invariants~\cite{LeVeque2020,Toro2024}]
+                The 1- and 2-rarefaction curves are level sets of these
+                invariants, respectively:
+                \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+                \begin{align*}
+                    u+2\sqrt{gh} & =
+                    \text{constant}, \\
+                    u-2\sqrt{gh} & =
+                    \text{constant}.
+                \end{align*}
+            \end{definition}
+            \centering
+            \vspace*{-\baselineskip}\setlength\belowdisplayshortskip{0pt}
+            \includegraphics[width=\linewidth]{figs/rarefaction_hugoniot_rarefaction}
+        \end{minipage}
+    }
+
+    \headerbox{\bf\color{ctitle}Linearized Riemann Setup}{name=riemann,column=71,row=0,span=29,height=0.45}{
+        \setlength{\abovedisplayskip}{3pt}
+        \setlength{\belowdisplayskip}{3pt}
+
+        \small Linearize at rest \footnotesize
+        $\left(h,u\right)=\left(H,0\right)$:
+        $\eta=h-H$, $v=u$, $a=\sqrt{gH}$, and
+        \begin{math}
+            Q=
+            \begin{bNiceMatrix}
+                \eta \\
+                v
+            \end{bNiceMatrix}
+        \end{math}.
+        % \vspace*{-0.25\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \begin{equation}\label{eq:linearized-saint-venant}\normalsize
+            \diffp{Q}{t}+
+            A\diffp{Q}{x}=
+            0,\;\;
+            A=
+            \begin{bNiceMatrix}
+                0 & H \\
+                g & 0
+            \end{bNiceMatrix},\;\;
+            \lambda_{1,2}=
+            \mp a,\;\;
+            r_{1,2}=
+            \begin{bNiceMatrix}
+                1 \\
+                \frac{\lambda_{1,2}}{H}
+            \end{bNiceMatrix}.
+        \end{equation}
+
+        \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \begin{minipage}[c]{0.4\linewidth}\vspace{0pt}
+            \textbf{Riemann data:}
+            \vspace*{-.35\baselineskip}\setlength\belowdisplayshortskip{0pt}
+            \begin{align*}
+                Q\left(x,0\right) & =
+                \begin{cases}
+                    Q_{\text{L}}=
+                    \begin{bNiceMatrix}
+                        \eta_{\text{L}} \\
+                        v_{\text{L}}
+                    \end{bNiceMatrix},
+                     & x<x_{0}. \\[1.5em]
+                    Q_{\text{R}}=
+                    \begin{bNiceMatrix}
+                        \eta_{\text{R}} \\
+                        v_{\text{R}}
+                    \end{bNiceMatrix},
+                     & x>x_{0}.
+                \end{cases}
+            \end{align*}
+            \textbf{Riemann invariants:}
+            \begin{equation*}
+                W_{\pm}=
+                v\pm\frac{a}{H}\eta,\;\;
+                \diffp{W_{\pm}}{t}\pm
+                a\diffp{W_\pm}{x}=
+                0.
+            \end{equation*}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.57\linewidth}\vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{figs/riemann_scaled_coordinates}
+        \end{minipage}
+
+        \vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+        \begin{theorem}[Exact linear Riemann solver~\cite{LeVeque2020}]
+            Let $a=\sqrt{gH}>0$ and take Riemann data with states
+            $Q_{\text{L}}$ for $x<x_0$ and $Q_{\text{R}}$ for
+            $x>x_{0}$.
+            Then~\eqref{eq:linearized-saint-venant} has a unique
+            bounded weak solution self-similar about $x_{0}$, with at
+            most two waves.
+            % The wave strengths and intermediate state are
+            \begin{equation*}
+                \begin{aligned}
+                    \delta_{1,2} & =
+                    \frac{1}{2}
+                    \left[
+                        \left(\eta_{\text{R}}-\eta_{\text{L}}\right)\mp
+                        \frac{H}{a}
+                        \left(v_{\text{R}}-v_{\text{L}}\right)
+                    \right].         \\
+                    Q^{\ast}     & =
+                    Q_{\text{L}}+\delta_{1}r_{1}=
+                    Q_{\text{R}}-\delta_{2}r_{2}.
+                \end{aligned},\;\;
+                Q\left(x,t\right)=
+                \begin{cases}
+                    Q_{\text{L}}, & x<x_{0}-at,       \\
+                    Q_{\text{R}}, & x>x_{0}+at.       \\
+                    Q^{\ast},     & \text{otherwise}. % x_{0}-at<x<x_{0}+at
+                \end{cases}
+            \end{equation*}
+        \end{theorem}
+
+        % \begin{proof}
+        %     Diagonalizing $A$ gives scalar advection
+        %     equations at speeds $\lambda_{1,2}=\mp a$.
+        %     The jump decomposes as
+        %     \begin{math}
+        %         Q_{\text{R}}-Q_{\text{L}}=\delta_{1}r_{1}+\delta_{2}r_{2}
+        %     \end{math};
+        %     translating each component gives the stated solution.
+        % \end{proof}
+    }
+
+    \headerbox{\bf\color{ctitle}Analytical and Numerical Results}{name=results,column=0,row=0.47,span=100,boxpadding=0.35em}{
+        \setlength{\abovedisplayskip}{1pt}
+        \setlength{\belowdisplayskip}{1pt}
+
+        \begin{minipage}[t]{0.38\linewidth}
+            \textbf{Flat-bed linear Riemann problem~\cite{LeVeque2020}.}
+            For a still-water depth jump, we use:
+
+            \begin{minipage}[c]{0.24\linewidth}
+                \begin{itemize}\small
+                    \item $H=\SI{10}{\metre}$.
+                    \item $g=\SI{9.8}{\metre\per\second\squared}$.
+                    \item $x_0=\SI{500}{\metre}$.
+                    \item $v_{\text{L}}=v_{\text{R}}=0$.
+                \end{itemize}
+            \end{minipage}\hfill
+            \begin{minipage}[c]{0.73\linewidth}
+                \begin{itemize}\small
+                    \item $(\eta_{\text{L}},\eta_{\text{R}})=(\SI{1.0}{\metre},\SI{0.1}{\metre})$.
+                    \item At $t=\SI{25}{\second}$, $(\eta^{\ast},v^{\ast})\approx(\SI{0.55}{\metre},\SI{0.4455}{\metre\per\second})$; fronts at $x\approx\SI{252.5}{\metre}$ and $\SI{747.5}{\metre}$.
+                \end{itemize}
+            \end{minipage}
+
+            \begin{center}
+                \includegraphics[width=\linewidth]{figs/linearized_riemann_profile}
+            \end{center}
+            \small\centering The fronts enclose $Q^{\ast}$; the lower panel shows velocity.
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.59\linewidth}
+            \textbf{Numerical benchmarks with data from Kurganov--Levy~\cite{KurganovLevy2002}.}
+            We compute their three full Saint--Venant cases with a central-upwind scheme.
+            The article's $w=h+B$ denotes the free-surface elevation; all data are
+            nondimensional ($g=1$). Initial states:
+            \begin{align*}
+                \text{(a)}\;\; &
+                \left(w,u\right)\left(x,0\right)=
+                \begin{cases}
+                    \left(1+\varepsilon,0\right), & 0.1<x<0.2.        \\
+                    \left(1,0\right),             & \text{otherwise}.
+                \end{cases}\quad
+                \varepsilon=10^{-2}; \\[-1pt]
+                \text{(b)}\;\; &
+                \left(w,u\right)\left(x,0\right)=
+                \left(1,0.3\right).  \\
+                \text{(c)}\;\; &
+                \left(w,u\right)\left(x,0\right)=
+                \left(0.8,0\right).
+            \end{align*}
+            The panels show (a) a small perturbation, (b) transcritical flow with a stationary shock,
+            and (c) drainage toward a dry-bed outlet.
+            % These source-term tests complement, but do not validate, the flat-bed linear result.
+
+            \begin{center}
+                \includegraphics[width=\linewidth]{figs/m2an_cases}
+            \end{center}
+        \end{minipage}
+    }
+    \headerbox{\bf\color{ctitle}References}{name=references,column=0,row=0.91,span=100,boxpadding=0.3em}{
+        \small
+        \sloppy
+        \setlength{\bibitemsep}{0pt}
+        \printbibliography[heading=none]
+    }
+\end{poster}
+\end{document}

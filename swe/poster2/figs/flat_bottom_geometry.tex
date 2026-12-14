@@ -1,0 +1,57 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{waterfill}{RGB}{191,232,246}
+\definecolor{waterline}{RGB}{25,119,164}
+\definecolor{bedfill}{RGB}{232,224,210}
+\definecolor{bedline}{RGB}{112,103,91}
+\definecolor{refline}{RGB}{119,137,148}
+\definecolor{axiscolor}{RGB}{65,75,84}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1.25cm,
+    y=0.7cm,
+    >=Stealth,
+    font=\small,
+    axis/.style={->,draw=axiscolor,line width=0.85pt},
+    baseline/.style={draw=refline,dashed,line width=0.75pt},
+    bed/.style={draw=bedline,line width=1.1pt},
+    surface/.style={draw=waterline,line width=1.35pt},
+    dimension/.style={<->,draw=axiscolor,line width=0.75pt},
+    shortdimension/.style={<->,>={Stealth[length=0.75mm,width=0.65mm]},draw=axiscolor,line width=0.75pt}
+    ]
+    \fill[bedfill] (0,-0.12) rectangle (6.2,0);
+
+    \path[fill=waterfill]
+    (0,0) -- plot[smooth] coordinates {
+            (0,1.82) (0.75,2.05) (1.45,2.18) (2.15,2.10)
+            (2.85,1.90) (3.55,1.68) (4.0,1.63) (4.55,1.75)
+            (5.1,2.02) (5.45,2.2) (5.9,2.1) (6.2,1.93)
+        } -- (6.2,0) -- cycle;
+
+    \draw[bed] (0,0) -- (6.2,0);
+    \draw[surface] plot[smooth] coordinates {
+            (0,1.82) (0.75,2.05) (1.45,2.18) (2.15,2.10)
+            (2.85,1.90) (3.55,1.68) (4.0,1.63) (4.55,1.75)
+            (5.1,2.02) (5.45,2.2) (5.9,2.1) (6.2,1.93)
+        };
+    \draw[baseline] (0.12,1.82) -- (6.12,1.82);
+
+    \draw[axis] (0,-0.7) -- (0,2.48) node[above=2pt] {$z$};
+    \draw[axis] (0,-0.7) -- (6.55,-0.7) node[right=2pt] {$x$};
+    \node[fill=white,inner sep=1pt] at (5.25,-0.34) {$b(x)=0$};
+
+    \draw[->,waterline,line width=1pt]
+    (0.65,1.12) -- (1.72,1.12)
+    node[midway,above=2pt,fill=waterfill,inner sep=1pt] {$u(x,t)$};
+
+    \draw[dimension] (2.35,0.04) -- (2.35,1.82)
+    node[midway,left=4pt,fill=waterfill,inner sep=1pt] {$H$};
+    \draw[dimension] (4.0,0.04) -- (4.0,1.63)
+    node[midway,right=4pt,fill=waterfill,inner sep=1pt] {$h(x,t)$};
+    \draw[shortdimension] (5.9,1.84) -- (5.9,2.1);
+    \node[anchor=west,inner sep=1pt] at (6.25,2.0)
+    {$\eta(x,t)$};
+\end{tikzpicture}
+\end{document}

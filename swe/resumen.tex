@@ -1,44 +1,38 @@
-% arara: clean: { extensions: ['aux', 'bbl', 'blg', 'brf', 'log', 'out', 'pdf'] }
-% arara: lualatex
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bib', 'blg', 'brf',
+% arara: --> 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
 % arara: bibtex
-% arara: lualatex
-% arara: lualatex
-% arara: clean: { extensions: ['aux', 'bbl', 'blg', 'brf', 'log', 'out'] }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bib', 'blg', 'brf',
+% arara: --> 'log', 'out']
+% arara: --> }
 % !TeX document-id = {4a66a092-a797-425f-b588-c0b0f6bcb4d3}
 % !TeX TXS-program:compile = txs:///lualatex | txs:///bibtex | txs:///lualatex | txs:///lualatex | txs:///view
-%------------------------------------------------------------------------
-%  TEMPLATE FOR ABSTRACT SUBMISSION
-%  VIII International Meeting in Mathematical Sciences (IMMS)
-%------------------------------------------------------------------------
-
-% English:
-% This file will be compiled automatically.
-% Please DO NOT alter the preamble (Sections I and II).
-% Complete only the title, author metadata, abstract text, and references.
-
-% Español:
-% Este archivo será procesado automáticamente.
-% Por favor NO modifique el preámbulo (Secciones I y II).
-% Complete únicamente el título, datos de los autores, resumen y referencias.
-
-%------------------------------------------------------------------------
-%  I. PREAMBLE (DO NOT EDIT / NO MODIFICAR)
-%------------------------------------------------------------------------
-
 \documentclass[11pt,a4paper]{article}
-\usepackage[spanish,english]{babel}
-\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm]{geometry}
 \usepackage{newtxtext}
-\usepackage{amsmath}
-
-\usepackage[margin=3cm]{geometry}
-
-%\renewenvironment{abstract}{%
-%	\section*{\abstractname}%
-%}{}
-
+\usepackage{mathtools}
+\usepackage{diffcoeff}
+\usepackage[per-mode=symbol]{siunitx}
 \usepackage[affil-it]{authblk}
-
 \usepackage[
 	backref=page,
 	colorlinks=true,
@@ -71,12 +65,12 @@
 	doi       = {10.1007/978-3-031-61395-1}
 }
 @article{Toro2003,
-	author  = {V\'{a}zquez-Cend\'{o}n, Elena and Toro, Eleuterio},
+	author  = {Vázquez-Cendón, Elena and Toro, Eleuterio},
 	title   = {Exact solution of some hyperbolic systems with source terms},
 	journal = {Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
 	year    = {2003},
 	volume  = {459},
-	pages   = {263--271},
+	pages   = {263-271},
 	doi     = {10.1098/rspa.2002.0987}
 }
 @book{LeVeque2020,
@@ -89,71 +83,122 @@
 \end{filecontents}
 \bibliographystyle{IEEEtran}
 
-% -- TITLE / TÍTULO --
-\title{Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations}
+\title{Linearized Saint-Venant Equations: The Riemann Problem and Characteristic Invariants}
+\author[1]{Carlos Alonso Aznarán Laos~\thanks{\href{mailto:caznaranl@uni.pe}{\texttt{caznaranl\MVAt uni.pe}}}}
+\affil[1]{Facultad de Ciencias, Universidad Nacional de Ingeniería, Perú}
+\author[2]{Matihus Alberth Molina Larios~\thanks{\href{mailto:matihus.molina@unmsm.edu.pe}{\texttt{matihus.molina\MVAt unmsm.edu.pe}}}}
+\affil[2]{Facultad de Ciencias Matemáticas, Universidad Nacional Mayor de San Marcos, Perú}
+\date{}
 
-% -- AUTHORS / AUTORES --
-
-\author[1]{Matihus Alberth Molina Larios~\thanks{\href{mailto:matihus.molina@unmsm.edu.pe}{\texttt{matihus.molina\MVAt unmsm.edu.pe}}}}
-\author[2]{Carlos Alonso Aznarán Laos~\thanks{\href{mailto:caznaranl@uni.pe}{\texttt{caznaranl\MVAt uni.pe}}}}
-\affil[1]{Facultad de Ciencias Matemáticas, Universidad Nacional Mayor de San Marcos, Perú}
-\affil[2]{Facultad de Ciencias, Universidad Nacional de Ingeniería, Perú}
-
-\date{} % DO NOT EDIT / NO MODIFICAR
-
-%------------------------------------------------------------------------
-%  III. DOCUMENT CONTENT
-%------------------------------------------------------------------------
 \begin{document}
-	
-	% Un-comment the line below if your abstract is written in Spanish / Descomente la siguiente línea si su resumen está escrito en español:
-	%\selectlanguage{spanish}
-	
-	% Header Info (DO NOT EDIT / NO MODIFICAR)
-	\begin{flushleft}
-		\bfseries\footnotesize
-		First International Symposium on Nonlinear Analysis and Differential Equations\\
-		Lima, Perú\\
-		December 14--15, 2026
-	\end{flushleft}
-	
-	{\let\newpage\relax\maketitle}
-	\vspace*{-1cm}
+
+\begin{flushleft}
+	\bfseries\footnotesize
+	First International Symposium on Nonlinear Analysis and
+	Differential Equations \\
+	Lima, Perú \\
+	December 15, 2026
+\end{flushleft}
+
+\vspace*{-.7cm}
+{\let\newpage\relax\maketitle}
+\vspace*{-.7cm}
 \begin{abstract}
-The one-dimensional Saint--Venant equations
-model long waves in shallow water. We study their linearization about a
-constant depth $H>0$ and zero background velocity,
-\[
-  \mathbf Q_t+\mathbf A\mathbf Q_x=0,\qquad
-  \mathbf Q=(\eta,v)^\top,\qquad
-  \mathbf A=\begin{pmatrix}0&H\\g&0\end{pmatrix},
-\]
-where $\eta$ is the free-surface displacement, $v$ the depth-averaged
-velocity, and $g$ gravitational acceleration~\cite{Toro2024}.
-For Riemann initial data
-$\mathbf Q_L$ and $\mathbf Q_R$ separated at $x=x_0$, the eigenvalues of
-$\mathbf A$ are $\lambda_{1,2}=\mp a$, where $a=\sqrt{gH}$, with right
-eigenvectors $\mathbf r_{1,2}=(1,\mp a/H)^\top$. The jump decomposes as
-$\mathbf Q_R-\mathbf Q_L=\delta_1\mathbf r_1+\delta_2\mathbf r_2$,
-yielding a unique bounded self-similar weak solution with two waves and
-intermediate state
-\[
-  \eta^*=\frac{\eta_L+\eta_R}{2}-\frac{H}{2a}(v_R-v_L),\qquad
-  v^*=\frac{v_L+v_R}{2}-\frac{a}{2H}(\eta_R-\eta_L).
-\]
-The solution follows from diagonalization of the strictly hyperbolic
-constant-coefficient system~\cite{LeVeque2020}.
-For the nonlinear Saint--Venant equations, the invariants across left- and right-going simple rarefactions are $u+2\sqrt{gh}$ and $u-2\sqrt{gh}$, respectively. In the linearized
-system these reduce to $v+(a/H)\eta$ and $v-(a/H)\eta$, transported along
-the characteristics $x-at$ and $x+at$. This distinction identifies the
-model to which each invariant applies~\cite{Toro2024,Toro2003}.
-For $H=10\,\mathrm{m}$, $g=9.8\,\mathrm{m/s^2}$, $x_0=500\,\mathrm{m}$,
-$(\eta_L,\eta_R)=(1.0,0.1)\,\mathrm{m}$, and $v_L=v_R=0$, the exact
-solution has $(\eta^*,v^*)=(0.55\,\mathrm{m},0.4455\,\mathrm{m/s})$.
-At $t=25\,\mathrm{s}$ its wave fronts lie at approximately $252.5$ and
-$747.5\,\mathrm{m}$. These profiles illustrate the analytical solution
-and the propagation of the two characteristic waves~\cite{LeVeque2020}.
+	The one-dimensional Saint-Venant system describes long-wave
+	motion in shallow water.
+	We consider its flat-bed linearization about a
+	state at rest with uniform depth $H>0$ and gravitational
+	acceleration $g>0$:
+	\begin{equation*}
+		\diffp{Q}{t}+
+		A
+		\diffp{Q}{x}=
+		\begin{bmatrix}
+			0 \\
+			0
+		\end{bmatrix},\quad
+		Q=
+		\begin{bmatrix}
+			\eta \\
+			v
+		\end{bmatrix},\quad
+		A=
+		\begin{bmatrix}
+			0 & H  \\
+			g & 0
+		\end{bmatrix},
+	\end{equation*}
+	where $\eta=h-H$ is the free-surface perturbation, $h$ is the
+	water depth, and $v$ is the depth-averaged
+	velocity~\cite{Toro2024}.
+	For the Riemann problem on the real line with piecewise-constant
+	data and a single initial jump at $x=x_{0}$,
+	\begin{equation*}
+		Q\left(x,0\right)=
+		\begin{cases}
+			Q_{\text{L}}, & x<x_{0},  \\
+			Q_{\text{R}}, & x>x_{0},
+		\end{cases}
+	\end{equation*}
+	where $Q_{\text{L}}=
+		\left(\eta_{\text{L}},v_{\text{L}}\right)^{\top}$ and
+	$Q_{\text{R}}=
+		\left(\eta_{\text{R}},v_{\text{R}}\right)^{\top}$.
+	The eigenvalues of $A$ are $\lambda_{1,2}=\mp a$, where
+	$a=\sqrt{gH}$, with right eigenvectors
+	$r_{1,2}={\left[1,\mp\frac{a}{H}\right]}^{\top}$.
+	Decomposing the jump as
+	$Q_{\text{R}}-Q_{\text{L}}=\delta_{1}r_{1}+\delta_{2}r_{2}$
+	yields the unique bounded self-similar weak solution for this
+	Riemann problem, with at most two waves and intermediate state
+	\begin{equation*}
+		\eta^{\ast}=
+		\frac{\eta_{\text{L}}+\eta_{\text{R}}}{2}-
+		\frac{H}{2a}
+		\left(v_{\text{R}}-v_{\text{L}}\right),\quad
+		v^{\ast}=
+		\frac{v_{\text{L}}+v_{\text{R}}}{2}-
+		\frac{a}{2H}
+		\left(\eta_{\text{R}}-\eta_{\text{L}}\right).
+	\end{equation*}
+	For the nonlinear equations, the Riemann invariants that remain
+	constant along the left- and right-going simple-rarefaction curves
+	are $u+2\sqrt{gh}$ and $u-2\sqrt{gh}$,
+	respectively~\cite{Toro2024,Toro2003}.
+	Writing $h=H+\eta$ and $u=v$, their first-order perturbations, up
+	to additive constants, are $W_{+}=v+\left(\frac{a}{H}\right)\eta$
+	and $W_{-}=v-\left(\frac{a}{H}\right)\eta$.
+	They satisfy
+	\begin{equation*}
+		\diffp{W_{+}}{t}+
+		a\diffp{W_{+}}{x}=0,\quad
+		\diffp{W_{-}}{t}-
+		a\diffp{W_{-}}{x}=0,
+	\end{equation*}
+	so $W_{+}$ and $W_{-}$ are transported by the opposite
+	characteristic families along $x-at=$const and
+	$x+at=$const, respectively.
+	For the numerical example, take $H=\qty{10}{\meter}$,
+	$g=\qty{9.8}{\meter\per\second\squared}$, and
+	$x_{0}=\qty{500}{\meter}$, with initial data
+	$\eta_{\text{L}}=\qty{1.0}{\meter}$,
+	$\eta_{\text{R}}=\qty{0.1}{\meter}$, and
+	$v_{\text{L}}=v_{\text{R}}=\qty{0.0}{\meter\per\second}$.
+	The intermediate state is
+	\begin{math}
+		\left(
+		\eta^{\ast},
+		v^{\ast}
+		\right)\approx
+		\left(
+		\qty{0.55}{\meter},
+		\qty{0.4455}{\meter\per\second}
+		\right)
+	\end{math}.
+	At $t=\qty{25}{\second}$, the wave fronts are approximately at
+	$\qty{252.5}{\meter}$ and
+	$\qty{747.5}{\meter}$~\cite{LeVeque2020}.
 \end{abstract}
-	
+
 \bibliography{\jobname}
 \end{document}

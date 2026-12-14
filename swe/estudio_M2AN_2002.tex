@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{M2AN\_2002\_\_36\_3\_397\_0.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el archivo \texttt{M2AN\_2002\_\_36\_3\_397\_0.pdf}, el artículo ``Central-upwind schemes for the Saint-Venant system'' de Kurganov y Levy (\emph{ESAIM: M2AN}, vol. 36, no. 3, pp. 397--425, 2002, DOI 10.1051/m2an:2002019), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican las secciones relevantes, las fórmulas y conceptos transferibles, y las limitaciones derivadas del enfoque numérico y de balance laws con términos fuente del artículo respecto al sistema homogéneo linealizado que se estudia en el póster.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{M2AN\_2002\_\_36\_3\_397\_0.pdf}
+  \item \textbf{Título:} Central-upwind schemes for the Saint-Venant system
+  \item \textbf{Autores:} Alexander Kurganov y Doron Levy
+  \item \textbf{Revista:} ESAIM: Mathematical Modelling and Numerical Analysis (M2AN), vol. 36, no. 3, pp. 397--425, 2002
+  \item \textbf{DOI:} 10.1051/m2an:2002019
+  \item \textbf{Tamaño:} 803 KB (28 páginas)
+  \item \textbf{Clave bibliográfica:} \textbf{No está citado actualmente} en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaporter.md}
+  \item \textbf{Instituciones:} University of Michigan y Stanford University, USA
+\end{itemize}
+
+El artículo está publicado por EDP Sciences / SMAI. Para un póster científico basta con citarlo correctamente; no se deben reproducir extensos fragmentos de texto o figuras sin autorización.
+
+\section{Estructura general del artículo}
+
+El artículo tiene 28 páginas y está organizado en las siguientes secciones principales:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Sección} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+1 & Introduction & Marco teórico del sistema de Saint-Venant, balance laws, estado estacionario, fuentes de dificultad numérica. \\
+2 & The Saint-Venant system with a source term & Ecuaciones de Saint-Venant 1D y 2D con fondo variable B(x), estados estacionarios, autovalores u ± √(gh), áreas secas (h ∼ 0). \\
+3 & Central-upwind schemes for balance laws & Esquemas de volumen finito para leyes de balance, velocidad de propagación local, fluxo numérico sin solucionadores de Riemann. \\
+4 & Central-upwind schemes for steady states & Discretización del término fuente que preserva estados estacionarios (well-balanced), cambio de variables w = h + B. \\
+5 & Numerical Simulations & Simulaciones 1D y 2D: perturbaciones de estados estacionarios, drenaje, dam break. \\
+\bottomrule
+\end{tabular}
+\caption{Secciones del artículo de Kurganov y Levy y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:secciones}
+\end{table}
+\section{Aporte concreto del artículo a cada parte del póster}
+
+El póster se organiza en dos teoremas centrales y una simulación numérica, siguiendo la estructura del póster de Teyekpiti (Introducción $\rightarrow$ Planteamiento $\rightarrow$ Teoremas $\rightarrow$ Resultados numéricos $\rightarrow$ Conclusión). A continuación se detalla qué aporta el artículo de Kurganov y Levy a cada bloque.
+
+\subsection{Marco teórico: sistema de Saint-Venant como ley de balance con término fuente}
+
+El Cap. 2 (\emph{The Saint-Venant system with a source term}) presenta las ecuaciones de Saint-Venant en forma de ley de balance (balance law) con término fuente debido a la elevación del fondo $B(x)$:
+
+\[
+\frac{\partial h}{\partial t} + \frac{\partial (hu)}{\partial x} = 0,
+\qquad
+\frac{\partial (hu)}{\partial t} + \frac{\partial}{\partial x}\left(hu^2 + \frac{1}{2}gh^2\right) = -gh\,\frac{\partial B}{\partial x},
+\]
+
+donde $h$ es la profundidad del agua sobre el fondo, $u$ la velocidad, $g$ la gravedad, y $B(x)$ la elevación del fondo. Este es el sistema de Saint-Venant completo (no lineal, inhomogéneo). El póster trabaja con la versión linealizada homogénea alrededor de una profundidad constante $H > 0$ y velocidad nula:
+
+\[
+\mathbf{Q}_t + \mathbf{A}\mathbf{Q}_x = \mathbf{0}, \qquad
+\mathbf{Q} = \begin{pmatrix} \eta \\ v \end{pmatrix}, \qquad
+\mathbf{A} = \begin{pmatrix} 0 & H \\ g & 0 \end{pmatrix},
+\]
+
+que se obtiene del sistema completo del artículo al asumir $B(x) = \text{const.}$ (sin término fuente), $h = H + \eta$ con $\eta$ pequeño, y $v$ pequeño, descartando términos de orden superior.
+
+\subsection{Estructura hiperbólica: autovalores del Jacobiano}
+
+El artículo destaca que el sistema de Saint-Venant es hiperbólico, con autovalores del Jacobiano dados por:
+
+\[
+\lambda_{1,2} = u \pm \sqrt{gh}.
+\]
+
+Esto se menciona explícitamente en el Cap. 2 (punto 2 sobre flujos quasi-estacionarios) y en el Cap. 3 (ecs. con $\lambda_1 < \dots < \lambda_N$ como autovalores de $\partial \mathbf{f}/\partial \mathbf{u}$). En el caso linealizado del póster, con $u = 0$ y $h = H$, los autovalores se reducen a $\lambda_{1,2} = \mp \sqrt{gH} = \mp a$, donde $a = \sqrt{gH}$ es la celeridad de las ondas características.
+
+\subsection{Estados estacionarios y esquemas well-balanced}
+
+El Cap. 4 (\emph{Central-upwind schemes for steady states}) trata la preservación de estados estacionarios (steady states) en los que los gradientes de flujo están exactamente equilibrados por los términos fuente. Introduce el cambio de variables $w = h + B$ (superficie libre) y reescribe el sistema en términos de $w$ y el momento $hu$. Este concepto de \emph{well-balancedness} es importante para el póster porque:
+
+\begin{itemize}
+  \item El estado de reposo ($v = 0$, $\eta = \text{const.}$) es un estado estacionario del sistema linealizado homogéneo.
+  \item La preservación de este estado estacionario por esquemas numéricos es una propiedad deseable que se puede validar en la simulación numérica del póster.
+\end{itemize}
+
+\subsection{Áreas secas y no-negatividad de la profundidad}
+
+El artículo discute el problema de las áreas secas ($h \sim 0$), que se asemejan a un estado de vacío en dinámica de gases y son difíciles de capturar numéricamente. Se prueba que el esquema central-upwind de segundo orden preserva la no-negatividad de la altura del agua ($h \geq 0$). Esto es relevante para el póster porque garantiza que la profundidad $h = H + \eta$ se mantiene positiva en las simulaciones numéricas, evitando valores no físicos.
+
+\subsection{Métodos numéricos: esquema central-upwind para leyes de balance}
+
+El Cap. 3 (\emph{Central-upwind schemes for balance laws}) presenta esquemas de volumen finito para sistemas multidimensionales de leyes de balance de la forma:
+
+\[
+\frac{\partial \mathbf{u}}{\partial t} + \nabla_x \cdot \mathbf{f}(\mathbf{u}) = \mathbf{S}(\mathbf{u}, x, t).
+\]
+
+La clave del método es que no requiere solucionadores (aproximados) de problemas de Riemann, a diferencia de los métodos Godunov tradicionales. En su lugar, utiliza velocidades locales de propagación para estimar el ancho de los abanicos de Riemann (Riemann fans). Esto hace que el esquema sea simple, eficiente y robusto como solvedor de caja negra para una variedad de problemas.
+
+Para el sistema de Saint-Venant 1D, el esquema semi-discreto se escribe como:
+
+\[
+\frac{d\bar{\mathbf{u}}_j}{dt} = -\frac{1}{\Delta x}\left(\hat{\mathbf{f}}_{j+1/2} - \hat{\mathbf{f}}_{j-1/2}\right) + \bar{\mathbf{S}}_j(t),
+\]
+
+donde $\hat{\mathbf{f}}_{j\pm 1/2}$ son fluxos numéricos basados en velocidades locales de propagación $a^\pm_{j\pm 1/2}$, y $\bar{\mathbf{S}}_j(t)$ es una discretización del término fuente.
+
+\subsection{Simulaciones numéricas: ejemplos relevantes para el póster}
+
+El Cap. 5 (\emph{Numerical Simulations}) presenta ejemplos en 1D y 2D que son directamente relevantes para el póster:
+
+\begin{itemize}
+  \item \textbf{Ejemplo 1:} Pequeña perturbación de una solución de estado estacionario (1D). Este caso es análogo a la perturbación linealizada alrededor del estado de reposo que estudiamos en el póster.
+  \item \textbf{Ejemplo 2:} Drenaje sobre fondo (drain on a bottom), con áreas secas ($h \sim 0$).
+  \item \textbf{Dam break:} Aunque no se menciona explícitamente como "dam break" en el índice, el artículo incluye ejemplos de ruptura de presa en 2D que ilustran la propagación de dos ondas características.
+\end{itemize}
+
+Estas simulaciones proporcionan un modelo para la parte de simulación numérica del póster, donde se debe comparar la solución analítica exacta con una aproximación numérica, validando la propagación de las dos ondas características a velocidades $\lambda_{1,2} = \mp a$.
+
+\section{Limitaciones importantes}
+
+Aunque el artículo es muy relevante, hay que tener en cuenta las siguientes limitaciones al usarlo para el póster:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Sistema inhomogéneo vs. homogéneo:} El artículo trata el sistema de Saint-Venant con término fuente debido a la topografía del fondo ($B(x)$ variable), es decir, un sistema de leyes de balance inhomogéneo. El póster trabaja con el sistema linealizado \emph{homogéneo} (sin término fuente, coeficientes constantes, matriz $\mathbf{A}$ constante). Las fórmulas del artículo deben simplificarse (poner $B(x) = \text{const.}$) para encajar en el caso homogéneo del póster.
+  \item \textbf{Sistema no lineal vs. linealizado:} El artículo trata el sistema de Saint-Venant completo (no lineal), con autovalores $\lambda = u \pm \sqrt{gh}$ que dependen del estado. El póster trabaja con el sistema linealizado alrededor de profundidad constante $H > 0$ y velocidad nula, cuya matriz $\mathbf{A}$ es constante.
+  \item \textbf{Enfoque numérico vs. analítico:} El artículo está centrado en esquemas numéricos (central-upwind, volumen finito) para aproximar soluciones. El póster se centra en la solución analítica exacta del problema de Riemann y sus invariantes. La parte numérica del artículo sirve como referencia para la simulación, no como contenido central del desarrollo teórico.
+  \item \textbf{Sin invariantes de Riemann explícitos:} El artículo no trata explícitamente los invariantes de Riemann ($r_\pm = u \pm 2\sqrt{gh}$) como tales; se enfoca más bien en los autovalores y en la estructura numérica del esquema.
+  \item \textbf{Derechos de autor:} El artículo está publicado por EDP Sciences / SMAI. Para el póster basta con citarlo; no se deben reproducir extensos fragmentos de texto o figuras sin permiso.
+  \item \textbf{No está citado actualmente:} El artículo no aparece en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaporter.md}. Si se desea usarlo, hay que añadir la entrada bibliográfica correspondiente.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{M2AN\_2002\_\_36\_3\_397\_0.pdf} es una referencia teórica y numérica muy valiosa para el póster sobre ecuaciones de Saint--Venant linealizadas. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item El sistema de Saint-Venant como ley de balance con término fuente (Cap. 2, ecs. (2.1)--(2.2)).
+  \item La estructura hiperbólica del sistema y sus autovalores $\lambda = u \pm \sqrt{gh}$ (Cap. 2, punto 2; Cap. 3).
+  \item El cambio de variables $w = h + B$ para preservar estados estacionarios (Cap. 4).
+  \item El concepto de esquemas well-balanced y no-negatividad de la profundidad (Cap. 4).
+  \item El esquema central-upwind para leyes de balance sin solucionadores de Riemann (Cap. 3).
+  \item Simulaciones numéricas de perturbaciones de estados estacionarios y problemas de ruptura de presa (Cap. 5).
+\end{itemize}
+
+Está ya citado como referencia potencial para la parte de simulación numérica del póster. Se recomienda añadir este artículo como referencia adicional en \texttt{resumen.tex} y \texttt{resumen.bib} con una clave como \texttt{KurganovLevy2002}, especialmente si se desea reforzar el fundamento de la parte numérica del trabajo.
+
+\begin{thebibliography}{99}
+\bibitem{KurganovLevy2002}
+Kurganov, A. and Levy, D.,
+``Central-upwind schemes for the Saint-Venant system,''
+\textit{ESAIM: Mathematical Modelling and Numerical Analysis},
+vol.~36, no.~3, pp.~397--425, 2002.
+doi: 10.1051/m2an:2002019.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{SaintVenant1871}
+Saint-Venant, M. de Barr\'e de,
+``Th\'eorie du mouvement non permanent des eaux avec applications
+aux crues des rivi\`eres et \`a l'introduction des mar\'ees dans leur lit,''
+\textit{Comptes rendus de l'Acad\'emie des Sciences de Paris},
+vol.~73, pp.~148--154, 237--240, 1871.
+\end{thebibliography}
+
+\end{document}
+

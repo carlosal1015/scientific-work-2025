@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{leveque2020.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el contenido del archivo \texttt{leveque2020.pdf}, el libro \emph{Riemann Problems and Jupyter Solutions} de Ketcheson, LeVeque y del Razo (SIAM, 2020), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican los capítulos y secciones relevantes, las fórmulas y conceptos transferibles, las citas ya presentes en \texttt{resumen.tex}, y las limitaciones derivadas del paso del sistema no lineal tratado en el libro al sistema linealizado que se estudia en el póster.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{leveque2020.pdf}
+  \item \textbf{Título:} \emph{Riemann Problems and Jupyter Solutions}
+  \item \textbf{Autores:} David I. Ketcheson, Randall J. LeVeque y Mauricio J. del Razo
+  \item \textbf{Editorial:} Society for Industrial and Applied Mathematics (SIAM), Filadelfia, PA, 2020
+  \item \textbf{Tamaño:} 154 páginas, 6,4 MB
+  \item \textbf{Clave bibliográfica ya usada en el proyecto:} \texttt{LeVeque2020} (presente en \texttt{resumen.tex} y \texttt{resumen.bib})
+  \item \textbf{URL asociada (ideaposter.md):} \url{https://cm032.github.io/assets/books/LeVeque3.pdf}
+\end{itemize}
+
+El libro se distribuye bajo licencia de SIAM; para un póster científico basta con citarlo correctamente, sin reproducir extensos fragmentos de texto sin autorización.
+
+\section{Estructura general del libro}
+
+El libro está organizado en partes y capítulos dedicados a distintos modelos hiperbólicos y a su resolución mediante solucionadores exactos de problemas de Riemann. Los capítulos más relevantes para nuestro trabajo son:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Capítulo} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+Cap. 1 & Introduction & Marco teórico del problema de Riemann, diagonalización de sistemas hiperbólicos, ejemplo del \emph{dam break} y solución auto-similar. \\
+Cap. 2 & Advection & Ecuación de transporte lineal (caso degenerado). \\
+Cap. 3 & Acoustics & Sistema lineal de acústica; invariantes de Riemann para ondas simples. \\
+Cap. 7 & The shallow water equations & Sistema de aguas sombras (Saint--Venant no lineal): estructura hiperbólica, autovalores, autovectores, problema de Riemann, ondas de choque y rareflacción, estado intermedio estrella. \\
+Cap. 9 & (Sistemas no convexos / Euler) & Invariantes de Riemann para sistemas de ecuaciones; ejemplo del sistema de Euler. \\
+\bottomrule
+\end{tabular}
+\caption{Capítulos del libro de LeVeque y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:capitulos}
+\end{table}
+
+\section{Aporte concreto del libro a cada parte del póster}
+
+El póster se organiza en dos teoremas centrales y una simulación numérica, siguiendo la estructura del póster de Teyekpiti (Introducción $\rightarrow$ Planteamiento $\rightarrow$ Teoremas $\rightarrow$ Resultados numéricos $\rightarrow$ Conclusión). A continuación se detalla qué aporta el libro de LeVeque a cada bloque.
+
+\subsection{Marco teórico: sistema hiperbólico, Jacobiana, autovalores y autovectores}
+
+El Cap. 1 introduce formalmente qué es un problema de Riemann para un sistema hiperbólico de leyes de conservación:
+
+\[
+\mathbf{q}_t + \mathbf{A}\,\mathbf{q}_x = 0,
+\]
+
+con datos iniciales discontinuos \(\mathbf{q}_L\) y \(\mathbf{q}_R\) separados en \(x=x_0\). El libro explica que el salto se descompone en los autovectores derechos de la matriz de coeficientes:
+
+\[
+\mathbf{q}_R - \mathbf{q}_L = \delta_1 \mathbf{r}_1 + \delta_2 \mathbf{r}_2,
+\]
+
+donde \(\mathbf{r}_1, \mathbf{r}_2\) son los autovectores derechos. Esta descomposición es exactamente la base del Teorema 1 del póster (existencia y unicidad de la solución exacta del problema de Riemann para Saint--Venant linealizado).
+
+En el Cap. 7, §7.1 (\emph{Hyperbolic structure}), se calculan los autovalores y autovectores del sistema de aguas sombras. Aunque allí dependen del estado \(\mathbf{q}\) (sistema no lineal), el procedimiento es análogo al del caso linealizado del póster, donde la matriz \(\mathbf{A}\) es constante y sus autovalores son \(\lambda_{1,2} = \mp a\), con \(a = \sqrt{gH}\).
+
+\subsection{Teorema 1: existencia y unicidad de la solución exacta del problema de Riemann}
+
+El libro dedica el §7.2 (\emph{The Riemann problem}) del Cap. 7 a resolver exactamente el problema de Riemann para aguas sombras. Los resultados clave que se pueden adaptar son:
+
+\begin{enumerate}[label=\arabic*.]
+  \item La solución consiste en \textbf{dos ondas} (una 1-onda y una 2-onda), cada una de las cuales puede ser una onda de choque o una onda de rareflacción.
+  \item Entre ambas ondas existe un \textbf{estado intermedio constante} \(\mathbf{q}^*\) (estado estrella).
+  \item El estado \(\mathbf{q}^*\) se determina imponiendo que las dos ondas conecten correctamente los estados izquierda y derecha a través de los autovectores derechos.
+\end{enumerate}
+
+En el póster, el Teorema 1 establece que, para el sistema linealizado, dado \(\mathbf{Q}_L\) y \(\mathbf{Q}_R\), el estado intermedio \((\eta^*, v^*)\) es único y viene dado por:
+
+\[
+\eta^* = \frac{\eta_L + \eta_R}{2} - \frac{H}{2a}(v_R - v_L), \qquad
+v^* = \frac{v_L + v_R}{2} - \frac{a}{2H}(\eta_R - \eta_L),
+\]
+
+con \(a = \sqrt{gH}\). El libro de LeVeque proporciona la justificación conceptual de esta fórmula mediante la diagonalización \(\mathbf{A} = \mathbf{R}\Lambda\mathbf{R}^{-1}\) y la descomposición del salto en autovectores.
+\subsection{Teorema 2: invariantes de Riemann}
+
+En el Cap. 7, se derivan los invariantes de Riemann del sistema de aguas sombras no lineal:
+
+\[
+w_1(\mathbf{q}) = u + 2\sqrt{gh}, \qquad
+w_2(\mathbf{q}) = u - 2\sqrt{gh},
+\]
+
+que permanecen constantes a lo largo de las curvas integrales 1 y 2, respectivamente (ecs. (7.20)--(7.21) del libro). Esta idea se transfiere directamente al caso linealizado del póster, donde los invariantes se reducen a:
+
+\[
+v + \frac{a}{H}\,\eta, \qquad v - \frac{a}{H}\,\eta,
+\]
+
+transportados a lo largo de las características \(x - at\) y \(x + at\). El libro sirve así de referencia conceptual para el Teorema 2 del póster, aunque las fórmulas finales deben adaptarse del caso no lineal al linealizado.
+
+\subsection{Diagonalización \(\mathbf{A} = \mathbf{R}\Lambda\mathbf{R}^{-1}\)}
+
+El Cap. 1 y los capítulos siguientes muestran que la solución de un sistema hiperbólico de coeficientes constantes se obtiene mediante la diagonalización de la matriz de coeficientes. En el póster (línea 145 de \texttt{resumen.tex}) se cita explícitamente a \texttt{LeVeque2020} para justificar que ``la solución sigue de la diagonalización del sistema hiperbólico estricto de coeficientes constantes''.
+
+\subsection{Simulación numérica y programación}
+
+El libro está construido alrededor de cuadernos de Jupyter y módulos de Python (disponibles en \url{https://github.com/clawpack/riemann\_book}, citados en el Cap. 1). El módulo \texttt{exact\_solvers/shallow\_water.py} implementa el solucionador exacto del problema de Riemann para aguas sombras y genera las gráficas de las dos ondas características. Este material sirve de guía para la parte de simulación numérica del póster, donde se ilustra y valida la solución analítica con una aproximación numérica.
+
+\section{Citas a \texttt{LeVeque2020} ya presentes en el proyecto}
+
+En el archivo \texttt{resumen.tex} la referencia \texttt{LeVeque2020} se cita en dos lugares:
+
+\begin{enumerate}
+  \item \textbf{Línea 145:} ``The solution follows from diagonalization of the strictly hyperbolic constant-coefficient system~\cite{LeVeque2020}.'' (justificación de la diagonalización \(\mathbf{A} = \mathbf{R}\Lambda\mathbf{R}^{-1}\)).
+  \item \textbf{Línea 155:} ``These profiles illustrate the analytical solution and the propagation of the two characteristic waves~\cite{LeVeque2020}.'' (referencia a la solución del problema de Riemann y las dos ondas características).
+\end{enumerate}
+
+En \texttt{ideaposter.md} también aparece la entrada bibliográfica completa con su URL.
+
+\section{Limitaciones importantes}
+
+Aunque el libro es muy útil, hay que tener en cuenta las siguientes limitaciones al usarlo para el póster:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Sistema no lineal vs. linealizado:} El libro trata principalmente el sistema de aguas sombras \emph{no lineal}, cuyas autovalores son \(\lambda = u \pm \sqrt{gh}\) y dependen del estado. El póster trabaja con el sistema \emph{linealizado} alrededor de una profundidad constante \(H > 0\) y velocidad nula, cuya matriz \(\mathbf{A}\) es constante. Las fórmulas del libro deben adaptarse, no copiarse literalmente.
+  \item \textbf{Invariantes diferentes:} El libro da \(u \pm 2\sqrt{gh}\) (no lineal). El póster usa las versiones linealizadas \(v \pm (a/H)\eta\). El libro sirve de guía conceptual, no de fuente literal de esas fórmulas lineales.
+  \item \textbf{Terminología:} El libro no usa la expresión ``Saint--Venant'' (0 coincidencias en el texto); habla de \emph{shallow water equations}.
+  \item \textbf{Derechos de autor:} El PDF está protegido por licencia de SIAM. Para el póster basta con citarlo; no se deben reproducir grandes fragmentos de texto o figuras sin permiso.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{leveque2020.pdf} es una referencia bibliográfica y teórica sólida para el póster sobre ecuaciones de Saint--Venant linealizadas. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item El marco general del problema de Riemann para sistemas hiperbólicos (Cap. 1).
+  \item La estructura de dos ondas y el estado intermedio estrella (Cap. 7, §7.2).
+  \item La diagonalización de la matriz de coeficientes y los autovectores derechos (Cap. 1 y Cap. 7, §7.1).
+  \item Los invariantes de Riemann y su interpretación a través de curvas integrales (Cap. 7 y Cap. 9).
+  \item La base para la simulación numérica mediante cuadernos Jupyter y Python (Cap. 1 y repositorio asociado).
+\end{itemize}
+
+Está ya citado como \texttt{LeVeque2020} en \texttt{resumen.tex} y \texttt{ideaposter.md}, y se recomienda mantenerlo como referencia central del trabajo, ampliando eventualmente con el enlace del libro (\url{https://cm032.github.io/assets/books/LeVeque3.pdf}) si se extiende el póster a un artículo completo.
+
+\begin{thebibliography}{99}
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+\end{thebibliography}
+
+\end{document}
+

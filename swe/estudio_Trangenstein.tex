@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{Trangenstein.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el contenido del archivo \texttt{Trangenstein.pdf}, el libro \emph{Numerical Solution of Hyperbolic Partial Differential Equations} de John A. Trangenstein (Cambridge University Press, 2007), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican los capítulos y secciones relevantes, las fórmulas y conceptos transferibles, y las limitaciones derivadas del sistema no lineal tratado en el libro respecto al sistema linealizado que se estudia en el póster.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{Trangenstein.pdf}
+  \item \textbf{Título:} \emph{Numerical Solution of Hyperbolic Partial Differential Equations}
+  \item \textbf{Autor:} John A. Trangenstein, Professor of Mathematics, Duke University
+  \item \textbf{Editorial:} Cambridge University Press, 2007
+  \item \textbf{ISBN:} 978-0-521-87727-5 (hardback)
+  \item \textbf{Tamaño:} 8,4 MB (libro de texto completo con componentes electrónicos)
+  \item \textbf{Clave bibliográfica:} \textbf{No está citado actualmente} en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaporter.md}
+  \item \textbf{URL del libro:} \url{www.cambridge.org/9780521877275}
+\end{itemize}
+
+El libro está protegido por derechos de autor de Cambridge University Press. Para un póster científico basta con citarlo correctamente; no se deben reproducir extensos fragmentos de texto o figuras sin autorización por escrito.
+
+\section{Estructura general del libro}
+
+El libro es un texto de posgrado completo sobre métodos numéricos para ecuaciones en derivadas parciales hiperbólicas, con énfasis en métodos de captura de choques (shock-capturing), volúmenes finitos y elementos finitos. Los capítulos más relevantes para el trabajo de Saint--Venant son:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Capítulo} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+4 & Nonlinear Hyperbolic Systems & Teoría de sistemas hiperbólicos, autovalores, autovectores, hiperbolicidad, problema de Riemann. \\
+4.1.10 & Riemann Problem for Shallow Water & Solución exacta del problema de Riemann para aguas sombras, curvas de onda, estado intermedio. \\
+4.1.21 & Riemann invariants for Shallow Water & Invariantes $r_\pm = v\cdot n \pm 2\sqrt{gh}$ para aguas sombras. \\
+5 & Methods for Scalar Laws & Métodos numéricos para leyes de conservación (Godunov, Lax--Friedrichs, TVD, ENO, etc.). \\
+6 & Methods for Hyperbolic Systems & Métodos de primer y segundo orden para sistemas hiperbólicos no lineales. \\
+6.3.2 & Shallow Water & Aplicación numérica a aguas sombras. \\
+7.2.2 & Shallow Water & Problemas de Riemann en dos dimensiones para aguas sombras. \\
+\bottomrule
+\end{tabular}
+\caption{Capítulos y secciones del libro de Trangenstein y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:capitulos}
+\section{Aporte concreto del libro a cada parte del póster}
+
+El póster se organiza en dos teoremas centrales y una simulación numérica, siguiendo la estructura del póster de Teyekpiti (Introducción $\rightarrow$ Planteamiento $\rightarrow$ Teoremas $\rightarrow$ Resultados numéricos $\rightarrow$ Conclusión). A continuación se detalla qué aporta el libro de Trangenstein a cada bloque.
+
+\subsection{Marco teórico: sistema hiperbólico, autovalores y autovectores}
+
+El Cap. 4 (\emph{Nonlinear Hyperbolic Systems}) desarrolla la teoría de sistemas hiperbólicos de leyes de conservación. Define qué es un sistema hiperbólico mediante la existencia de autovalores reales y una matriz de autovectores no singular (Definición 4.1.2). Para el sistema de aguas sombras, el libro calcula los autovalores y autovectores de la matriz jacobiana del flujo, mostrando que las velocidades características son $v\cdot n \pm \sqrt{gh}$ (donde $h$ es la profundidad y $v$ la velocidad). Esta teoría es la base del Teorema 1 del póster (existencia y unicidad de la solución del problema de Riemann mediante diagonalización de la matriz de coeficientes).
+
+\subsection{Sistema de aguas sombras: ecuaciones y forma de conservación}
+
+El Ejemplo 4.1.1 presenta las ecuaciones de aguas sombras en forma de conservación:
+
+\[
+\frac{d}{dt}\int h \, dx + \frac{1}{2}\oint hv\cdot n \, ds = 0,
+\qquad
+\frac{d}{dt}\int hv \, dx + \oint\left(vhv\cdot n + n\,\frac{1}{2}gh^2\right)ds = 0,
+\]
+
+donde $h$ es la altura del agua, $v$ la velocidad y $g$ la gravedad. Este es el sistema de Saint--Venant en su forma no lineal completa. El póster trabaja con la versión linealizada alrededor de una profundidad constante $H>0$ y velocidad nula, por lo que las ecuaciones del libro deben simplificarse (poner $h = H + \eta$ con $\eta$ pequeño, $v$ pequeño, y descartar términos de orden superior).
+
+\subsection{Solución exacta del problema de Riemann para aguas sombras}
+
+La sección 4.1.10 (\emph{Riemann Problem for Shallow Water}) describe la solución exacta del problema de Riemann para las ecuaciones de aguas sombras. Dados un estado izquierdo $(h_L, v_L)$ y un estado derecho $(h_R, v_R)$, el libro define:
+
+\begin{itemize}
+  \item La \textbf{curva de onda lenta} $v_-(h)$ y la \textbf{curva de onda rápida} $v_+(h)$.
+  \item Las condiciones de Rankine--Hugoniot para los choques.
+  \item El \textbf{estado intermedio} $(h^*, v^*)$ donde se intersectan las dos curvas de onda.
+  \item Las \textbf{velocidades de onda} $\xi_L, \xi_-, \xi_+, \xi_R$ que delimitan las regiones de la solución.
+\end{itemize}
+
+La solución tiene cuatro formas estructurales posibles: slow shock o slow rarefaction, discontinuidad de contacto, y luego fast shock o fast rarefaction. El libro también incluye un programa de computadora (\emph{Program 4.1-45: Riemann Solver for Shallow Water Equations}) que resuelve el problema de Riemann usando el método de Newton para encontrar la altura $h$ en la que las dos curvas de onda se intersectan. Este código puede ser una referencia valiosa para la parte de simulación numérica del póster.
+
+\subsection{Invariantes de Riemann para aguas sombras}
+
+El Summary 4.1.21 establece explícitamente los invariantes de Riemann para las ecuaciones de aguas sombras:
+
+\[
+r_\pm = v\cdot n \pm 2\sqrt{gh}.
+\]
+
+En las rareflacciones centradas rápidas, $r_-$ es constante; en las rareflacciones centradas lentas, $r_+$ es constante. Estos invariantes son el análogo no lineal de los invariantes linealizados $v \pm (a/H)\eta$ que aparecen en el Teorema 2 del póster. El libro proporciona la justificación conceptual de por qué estas cantidades se conservan a lo largo de las características.
+
+\subsection{Problema del rompedor de presa (dam break)}
+
+El libro trata extensamente el \emph{dam break problem} como un caso particular del problema de Riemann para aguas sombras (secciones 4.1 y 6.3.2). Este problema es muy similar al ejemplo numérico del abstract del póster ($H=10$ m, $g=9.8$ m/s$^2$, $x_0=500$ m, $(\eta_L,\eta_R)=(1.0,0.1)$ m, $v_L=v_R=0$). Las figuras 4.1--4.4 muestran soluciones analíticas para diferentes combinaciones de shock y rarefacción, y las figuras 4.5--4.7 muestran resultados numéricos con esquemas Lax--Friedrichs, Rusanov y Godunov.
+
+\subsection{Métodos numéricos para simulación}
+
+Los Cap. 5 y 6 presentan una amplia variedad de métodos numéricos para leyes de conservación hiperbólicas, incluyendo:
+\begin{itemize}
+  \item Esquema de Godunov (primer orden, upwind)
+  \item Esquemas de Lax--Friedrichs (central)
+  \item Esquema de Rusanov
+  \item Métodos MUSCL y PPM (segundo orden)
+  \item Métodos TVD y ENO
+  \item Método de propagación de ondas (wave propagation)
+\end{itemize}
+
+Estos métodos son directamente aplicables a la parte de simulación numérica del póster, donde se debe comparar la solución analítica con una aproximación numérica.
+
+\end{table}
+\section{Limitaciones importantes}
+
+Aunque el libro es muy completo y relevante, hay que tener en cuenta las siguientes limitaciones al usarlo para el póster:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Sistema no lineal vs. linealizado:} El libro trata principalmente el sistema de aguas sombras \emph{no lineal} completo, cuyas ecuaciones incluyen términos como $hv$ y $\tfrac{1}{2}gh^2$. El póster trabaja con el sistema \emph{linealizado} alrededor de una profundidad constante $H>0$ y velocidad nula, cuya matriz $\mathbf A$ es constante ($\mathbf A = \begin{pmatrix} 0 & H \\ g & 0 \end{pmatrix}$). Las fórmulas del libro deben simplificarse y adaptarse al caso linealizado.
+  \item \textbf{Invariantes diferentes:} El libro da $r_\pm = v\cdot n \pm 2\sqrt{gh}$ (no lineal). El póster usa las versiones linealizadas $v \pm (a/H)\eta$ con $a = \sqrt{gH}$. El libro sirve de guía conceptual, no de fuente literal de esas fórmulas lineales.
+  \item \textbf{Terminología:} El libro menciona ``Saint--Venant'' solo una vez, en una referencia bibliográfica (Kurganov and Levy, central-upwind schemes for the saint-venant sistema). Habla mayoritariamente de \emph{shallow water equations}.
+  \item \textbf{No está citado actualmente:} El libro no aparece en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaporter.md}. Si se desea usarlo, hay que añadir la entrada bibliográfica correspondiente.
+  \item \textbf{Derechos de autor:} El libro está publicado por Cambridge University Press y está protegido por derechos de autor. Para el póster basta con citarlo; no se deben reproducir extensos fragmentos de texto o figuras sin permiso por escrito.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{Trangenstein.pdf} es un libro de texto completo y muy valioso como referencia teórica y numérica para el póster sobre ecuaciones de Saint--Venant linealizadas. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item La teoría general de sistemas hiperbólicos de leyes de conservación (Cap. 4).
+  \item Las ecuaciones de aguas sombras en forma de conservación y su hiperbolicidad (Ejemplo 4.1.1 y Definición 4.1.2).
+  \item La solución exacta del problema de Riemann para aguas sombras, con curvas de onda lenta y rápida, estado intermedio y velocidades de onda (sección 4.1.10).
+  \item Los invariantes de Riemann para aguas sombras: $r_\pm = v\cdot n \pm 2\sqrt{gh}$ (Summary 4.1.21).
+  \item El problema del rompedor de presa (\emph{dam break}) como caso particular del problema de Riemann (secciones 4.1 y 6.3.2).
+  \item Un programa de computadora para resolver el problema de Riemann de aguas sombras (Program 4.1-45), útil como referencia para la simulación numérica.
+  \item Una amplia gama de métodos numéricos (Godunov, Lax--Friedrichs, Rusanov, MUSCL, PPM, TVD, ENO, wave propagation) para la parte de simulación del póster (Cap. 5 y 6).
+\end{itemize}
+
+Se recomienda añadir este libro como referencia adicional en \texttt{resumen.tex} y \texttt{resumen.bib} si se desea reforzar el fundamento teórico y numérico del póster.
+
+\begin{thebibliography}{99}
+\bibitem{Trangenstein2007}
+Trangenstein, J.~A.,
+\textit{Numerical Solution of Hyperbolic Partial Differential Equations},
+Cambridge University Press, Cambridge, 2007.
+isbn: 978-0-521-87727-5.
+url: \url{www.cambridge.org/9780521877275}.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+\end{thebibliography}
+
+\end{document}
+

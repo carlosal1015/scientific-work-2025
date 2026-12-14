@@ -1,0 +1,334 @@
+\documentclass[8pt,aspectratio=1610]{beamer}
+\usepackage[spanish]{babel}
+\usepackage{mathtools}
+% Comandos útiles para las ecuaciones
+\newcommand{\pfrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\Dfrac}[2]{\frac{D #1}{D #2}}
+\newcommand{\zint}[1]{\int_{-b}^{\eta} #1 \,dz}
+
+\title{Derivación de las Ecuaciones de Aguas Poco Profundas}
+\subtitle{Basado en la entrada de Daniel Barker: \emph{Deriving the Shallow Water Equations}\\
+\url{https://dbarker.uk/posts/shallow-water-equations-derivation/}}
+\author{}
+\date{\today}
+
+\begin{document}
+
+% ===================== Diapositiva de título =====================
+\frame{\titlepage}
+
+% ===================== Introducción =====================
+\section{Introducción}
+
+\begin{frame}{Introducción}
+Las \textbf{ecuaciones de aguas poco profundas} describen la velocidad de flujo y la altura de la superficie libre del agua cuando la extensión horizontal es mucho mayor que la profundidad.
+
+\begin{itemize}
+\item Son aplicables a flujos de marea y oceánicos.
+\item Se derivan directamente de la \textbf{ecuación de Euler} para flujos no viscosos (inviscidos).
+\item Se obtienen promediando sobre la profundidad las ecuaciones tridimensionales del fluido.
+\end{itemize}
+\end{frame}
+
+% ===================== Geometría del flujo =====================
+\section{Geometría del flujo}
+
+\begin{frame}{Geometría del flujo}
+Se considera la profundidad del agua en cada punto, con una batimetría espacialmente variable.
+
+\begin{itemize}
+\item $b(x,y)$: profundidad del fondo marino (por debajo de una altura de referencia).
+\item $\eta(x,y,t)$: altura de la superficie libre respecto al mismo referencia.
+\item $h(x,y,t)$: profundidad total del agua.
+\end{itemize}
+
+Como $b$ tiene signo contrario a $\eta$, se cumple
+
+\[
+\hspace{2cm} h = \eta - b \hspace{2cm}
+\]
+
+Las tres cantidades están relacionadas por la geometría del flujo: fondo, superficie libre y columna de agua.
+\end{frame}
+
+% ===================== Ecuaciones de partida =====================
+\section{Ecuaciones de partida}
+
+\begin{frame}{Ecuaciones de partida}
+Las ecuaciones de aguas poco profundas se derivan de la condición de campo libre de divergencia y de la ecuación incompresible de Euler, que describen el balance de masa y de momento para el fluido tridimensional completo:
+
+\begin{align}
+\nabla\cdot\mathbf u &= 0 \label{eq:divu}\\[0.5em]
+\Dfrac{\mathbf u}{t} &= -\frac{\nabla P}{\rho} + \mathbf f \label{eq:euler}
+\end{align}
+
+donde $\mathbf u=(u,v,w)$ es la velocidad tridimensional, $P$ la presión, $\rho$ la densidad y $\mathbf f$ las fuerzas corporales (por ejemplo, la gravedad).
+
+El objetivo es obtener ecuaciones para las componentes horizontales netas de la velocidad y la profundidad del fluido.
+\end{frame}
+
+% ===================== Promedio sobre la profundidad =====================
+\begin{frame}{Promedio sobre la profundidad}
+El movimiento horizontal neto del fluido se obtiene promediando sobre la profundidad la velocidad subyacente. La componente $x$ de la velocidad neta es
+
+\[
+\bar u(x,y,t) = \frac{1}{h}\,\zint{u(x,y,z,t)}
+\]
+
+y de forma análoga para $\bar v$, obteniendo el campo de velocidad bidimensional $\bar{\mathbf u}=(\bar u,\bar v)$.
+
+A partir de ahora se trabaja con este campo bidimensional de profundidad promediada.
+\end{frame}
+
+% ===================== Conservación de la masa =====================
+\section{Conservación de la masa y altura del fluido}
+
+\begin{frame}{Conservación de la masa (I)}
+La derivación comienza integrando la condición de campo libre de divergencia, \eqref{eq:divu}, en la dirección vertical:
+
+\[
+\zint{\left[ \pfrac{u}{x} + \pfrac{v}{y} + \pfrac{w}{z} \right]} = 0
+\]
+
+El término en $z$ se resuelve directamente con el teorema fundamental del cálculo. Para los términos en $x$ e $y$ hay que sacar las derivadas espaciales fuera de la integral, pero los límites de integración ($-b$ y $\eta$) dependen de la posición. Por tanto, se debe aplicar correctamente la \textbf{regla de integración de Leibniz}.
+\end{frame}
+
+\begin{frame}{Conservación de la masa (II)}
+Tras aplicar la regla de Leibniz y reordenar los términos, usando la definición de $\bar u$ y $\bar v$:
+
+\[
+0 = \pfrac{(h\bar u)}{x} + \pfrac{(h\bar v)}{y}
+- \Big( u(z=-b)\pfrac{b}{x} + v(z=-b)\pfrac{b}{y} + w(z=-b) \Big)
+- \Big( u(z=\eta)\pfrac{\eta}{x} + v(z=\eta)\pfrac{\eta}{y} - w(z=\eta) \Big)
+\]
+
+Los paréntesis corresponden a las condiciones de contorno en el fondo marino y en la superficie libre, respectivamente.
+\end{frame}
+
+% ===================== Condiciones de contorno =====================
+\section{Condiciones de contorno}
+
+\begin{frame}{Condición de contorno: fondo marino}
+La velocidad del fluido en el fondo marino debe ser tangencial al propio fondo; de lo contrario, el fluido atravesaría el lecho o dejaría un vacío. Matemáticamente, la velocidad es ortogonal al vector normal del fondo:
+
+\[
+\mathbf u(z=-b) \cdot \nabla\big(z + b(x,y)\big) = 0
+\]
+
+Al desarrollar el gradiente y realizar el producto punto, se recuperan exactamente los términos destacados del fondo marino, que por lo tanto se anulan.
+\end{frame}
+
+\begin{frame}{Condición de contorno: superficie libre}
+La altura de la superficie libre puede cambiar en el tiempo, pero relativa a ese movimiento vertical la velocidad del fluido debe seguir siendo tangencial a la superficie.
+
+La velocidad vertical de la superficie libre es $\pfrac{h}{t}\,\hat{\mathbf z}$. Imponiendo que no hay flujo relativo normal a la superficie:
+
+\[
+\Big( \mathbf u(z=\eta) - \pfrac{h}{t}\,\hat{\mathbf z} \Big) \cdot \nabla\big(z - \eta(x,y)\big) = 0
+\]
+
+Desarrollando y reorganizando se obtiene
+
+\[
+-\Big( u(z=\eta)\pfrac{\eta}{x} + v(z=\eta)\pfrac{\eta}{y} - w(z=\eta) \Big) = \pfrac{h}{t}
+\]
+
+Sustituyendo esto en la ecuación de masa anterior:
+
+\[
+\boxed{ \pfrac{h}{t} + \nabla\cdot(h\,\bar{\mathbf u}) = 0 }
+\]
+\end{frame}
+
+\begin{frame}{Forma lagrangiana de la conservación de la masa}
+La ecuación anterior está en forma conservativa. Desarrollando la derivada espacial se puede pasar a forma lagrangiana:
+
+\[
+\boxed{ \Dfrac{h}{t} = -h\,\nabla\cdot\bar{\mathbf u} }
+\]
+
+Esta ecuación describe la conservación de la masa en el fluido con superficie libre. El flujo bidimensional resultante ya no es libre de divergencia: puede acumularse o drenarse fluido en un punto.
+\end{frame}
+
+% ===================== Límite de larga longitud de onda =====================
+\section{Límite de larga longitud de onda y componentes de velocidad}
+
+\begin{frame}{Límite de larga longitud de onda}
+Para avanzar con la conservación del momento (ecuación de Euler) se hace el \textbf{límite de larga longitud de onda}: las cantidades varían a escalas horizontales mucho mayores que la profundidad del fluido. En consecuencia, la aceleración vertical es aproximadamente nula:
+
+\[
+-\frac{1}{\rho}\pfrac{P}{z} - g = \Dfrac{w}{t} \approx 0
+\]
+
+Integrando respecto a $z$ se obtiene el perfil de presión
+
+\[
+P = -\rho g z + C
+\]
+
+Imponiendo presión atmosférica $P_0$ en la superficie ($z=\eta$):
+
+\[
+\boxed{ P = P_0 - \rho g\,(z - \eta) }
+\]
+
+Esto es el perfil de equilibrio hidrostático: el límite de larga longitud de onda equivale a asumir que estamos aproximadamente en equilibrio hidrostático.
+\end{frame}
+
+\begin{frame}{Ecuación de momento}
+Sustituyendo el perfil de presión en la componente $x$ de la ecuación de Euler:
+
+\[
+\Dfrac{u}{t} = -\frac{1}{\rho}\pfrac{P}{x} + f_x = -g\pfrac{\eta}{x} + f_x
+\]
+
+Haciendo una segunda suposición —que las componentes horizontales de la velocidad no varían con la profundidad— e identificando $u\equiv\bar u$, $v\equiv\bar v$, se obtiene
+
+\[
+\boxed{ \Dfrac{\bar u}{t} = -g\pfrac{\eta}{x} + f_x }
+\]
+
+donde el lado izquierdo es ahora una derivada material bidimensional para la velocidad promedio en profundidad.
+\end{frame}
+
+% ===================== Forma conservativa =====================
+\section{Ecuaciones de aguas poco profundas en forma conservativa}
+
+\begin{frame}{Ecuaciones en forma conservativa (I)}
+Para pasar a forma conservativa es más sencillo considerar el momento total en $x$, $h\bar u$, en lugar de la velocidad. Usando la regla del producto y las ecuaciones de masa y momento:
+
+\[
+\begin{aligned}
+\pfrac{(h\bar u)}{t} + \nabla\cdot(h\,\bar u\,\bar{\mathbf u}) &= -gh\,\pfrac{\eta}{x} + h f_x
+\end{aligned}
+\]
+
+La derivación es idéntica para la componente $y$. De ahora en adelante se considera únicamente la velocidad bidimensional, eliminando la barra superior.
+
+El resultado final son las \textbf{ecuaciones de aguas poco profundas en forma conservativa}:
+
+\[
+\begin{aligned}
+\pfrac{h}{t} + \nabla\cdot(h\,\mathbf u) &= 0 \\[0.4em]
+\pfrac{(h\,\mathbf u)}{t} + \nabla\cdot(h\,\mathbf u \otimes \mathbf u) &= -gh\,\nabla\eta + h\,\mathbf f
+\end{aligned}
+\]
+
+La primera ecuación no tiene términos fuente: la masa se conserva exactamente.
+\end{frame}
+
+\begin{frame}{Ecuaciones en forma conservativa (II)}
+La segunda ecuación \emph{sí} tiene términos fuente, por lo que el momento no se conserva. Esto no sorprende: la variación del momento proviene exactamente de las fuerzas corporales experimentadas por el fluido (gravedad en la dirección vertical y otras fuerzas en las direcciones horizontales, p. ej. la fuerza de Coriolis).
+
+Escribiendo las ecuaciones en términos de la altura de desplazamiento $\eta$, con $h=\eta+b$, aparecen términos fuente adicionales que representan el efecto de la batimetría sobre la altura del fluido:
+
+\[
+\begin{aligned}
+\pfrac{\eta}{t} + \nabla\cdot(\eta\,\mathbf u) &= -\nabla\cdot(b\,\mathbf u) \\[0.4em]
+\pfrac{(\eta\,\mathbf u)}{t} + \nabla\cdot(\eta\,\mathbf u \otimes \mathbf u) &= -gh\,\nabla\eta + h\,\mathbf f - \nabla\cdot(b\,\mathbf u \otimes \mathbf u)
+\end{aligned}
+\]
+\end{frame}
+
+% ===================== Comentarios =====================
+\section{Comentarios sobre la derivación}
+
+\begin{frame}{Comentarios sobre la derivación}
+\begin{itemize}
+\item El tratamiento asume una batimetría no uniforme. Para batimetría uniforme, la condición de contorno del fondo se reduce a una condición puramente sobre $w$.
+\item La condición de la superficie libre puede presentarse de forma diferente entre fuentes. El criterio de \emph{flujo relativo normal nulo} usado aquí se aplica correctamente a la velocidad tridimensional, sin necesidad de asumir un perfil horizontal uniforme desde el principio.
+\item Al integrar la ecuación de Euler se asume un perfil horizontal uniforme de velocidad. De no hacerse, aparecerían términos adicionales de \emph{advección diferencial} relacionados con la distribución de velocidades horizontales, análogos a una especie de ``viscosidad''.
+\end{itemize}
+\end{frame}
+
+% ===================== Linearización =====================
+\section{Linearización y ondas de gravedad}
+
+\begin{frame}{Linearización}
+Las ecuaciones completas contienen muchos términos no lineales. Se linealizan asumiendo que la velocidad $\mathbf u$ y la altura $\eta$ son solo pequeñas perturbaciones alrededor de cero, de modo que los términos cruzados son aún más pequeños y se pueden descartar:
+
+\[
+\begin{aligned}
+\pfrac{\eta}{t} &= -\nabla\cdot(b\,\mathbf u) \\[0.4em]
+\pfrac{\mathbf u}{t} &= -g\,\nabla\eta + \mathbf f
+\end{aligned}
+\]
+
+La profundidad de la columna de agua $h=\eta+b$ puede ser grande porque $b$ puede ser grande, pero $b$ es un perfil fijo, por lo que no introduce no linealidad.
+\end{frame}
+
+\begin{frame}{Ondas de gravedad}
+Es sencillo demostrar que las ecuaciones lineales de aguas poco profundas generan \textbf{ondas de gravedad}. Asumiendo profundidad constante $b=B$ y sin fuerza corporal horizontal ($\mathbf f=0$):
+
+\[
+\begin{aligned}
+\partial_{tt}\eta &= -\partial_t \nabla\cdot(B\,\mathbf u) \\
+&= -B\,\nabla\cdot(\partial_t\mathbf u) \\
+&= -B\,\nabla\cdot(-g\,\nabla\eta) \\
+&= gB\,\nabla^2\eta
+\end{aligned}
+\]
+
+que es la ecuación de onda con velocidad
+
+\[
+\boxed{ c = \sqrt{gB} }
+\]
+
+El hecho de que la velocidad de onda dependa de la profundidad se usa a menudo para explicar por qué las olas rompen en la playa: al subir la playa, la profundidad y por tanto $c$ disminuyen, así que el agua más rápida de detrás alcanza a la más lenta de delante, acumulándose hasta que se vuelve inestable y sobrepasa.
+\end{frame}
+
+% ===================== Derivación alternativa =====================
+\section{Derivación alternativa}
+
+\begin{frame}{Derivación alternativa (teorema de la divergencia)}
+Existe otra derivación basada directamente en la noción de conservación, que da directamente la forma conservativa. Se considera una columna de agua de sección transversal arbitraria $A$, con frontera $\partial A$ y vector normal unitario $\hat{\mathbf n}$.
+
+\textbf{Conservación de la masa:} el ingreso de fluido a través de un lado es
+
+\[
+q = \int_{-b}^{\eta} \mathbf u\cdot(-\hat{\mathbf n})\,dz = -(h\,\bar{\mathbf u})\cdot\hat{\mathbf n}
+\]
+
+El ingreso neto es $Q = -\oint_{\partial A} (h\,\bar{\mathbf u})\cdot\hat{\mathbf n}\,dl$. Por el teorema de la divergencia, $Q = -\int_A \nabla\cdot(h\,\bar{\mathbf u})\,dA$. Por otro lado, la incompresibilidad implica $Q = \int_A \pfrac{h}{t}\,dA$. Como $A$ es arbitraria:
+
+\[
+\pfrac{h}{t} = -\nabla\cdot(h\,\bar{\mathbf u})
+\]
+
+que coincide con la ecuación de conservación de la masa obtenida antes.
+\end{frame}
+
+\begin{frame}{Derivación alternativa: conservación del momento}
+Para el momento, el punto de vista de conservación no es más simple que la derivación anterior, porque ahí identificar $u\equiv\bar u$ evita la integración sobre la profundidad. Se incluye por completitud y por ofrecer una perspectiva diferente (euleriana vs lagrangiana).
+
+El flujo de momento en $x$ hacia la columna de agua a través de un lado es
+
+\[
+j = -\int_{-b}^{\eta} u\,\mathbf u\cdot\hat{\mathbf n}\,dz = -(h\,\bar u\,\bar{\mathbf u} + \Delta\bar{\mathbf u})\cdot\hat{\mathbf n}
+\]
+
+donde $\Delta\bar{\mathbf u}$ representa los términos de advección diferencial. Bajo el supuesto de perfil horizontal uniforme, $\Delta\bar{\mathbf u}=0$. Integrando sobre la superficie y aplicando el teorema de la divergencia, y equacionando con la tasa de cambio de momento (menos las fuerzas sobre el volumen), se obtiene finalmente
+
+\[
+\pfrac{(h\bar u)}{t} + \nabla\cdot(h\bar u\,\bar{\mathbf u}) = -hg\,\pfrac{\eta}{x} + hf_x
+\]
+
+que completa la derivación alternativa.
+\end{frame}
+
+% ===================== Referencias =====================
+\section{Referencias}
+
+\begin{frame}{Referencias}
+\begin{enumerate}
+\item The Shallow-Water Equations (Lecture Notes) -- Harvey Segur \& Hiroki Yamamoto (PDF).
+\item The Shallow-Water Equations (Presentation) -- Clint Dawson \& Christopher Mirabito (PDF).
+\item Fluid Mechanics -- David Tong.
+\end{enumerate}
+
+\vspace{0.5em}
+Fuente principal: D. Barker, \emph{Deriving the Shallow Water Equations}, \url{https://dbarker.uk/posts/shallow-water-equations-derivation/}
+\end{frame}
+
+\end{document}

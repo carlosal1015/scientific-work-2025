@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{tutorial\_clawpack.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el archivo \texttt{tutorial\_clawpack.pdf}, el tutorial \emph{Clawpack: A tutorial for hydraulic applications} de Christophe Ancey (EPFL, versión 2.6, 2026), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican los capítulos y secciones relevantes, las fórmulas y conceptos transferibles, y las limitaciones derivadas del enfoque hidráulico y numérico del tutorial respecto al problema de Riemann linealizado que se estudia en el póster.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{tutorial\_clawpack.pdf}
+  \item \textbf{Título:} Clawpack --- A tutorial for hydraulic applications
+  \item \textbf{Autor:} Christophe Ancey, EPFL, ENAC/IIC/LHE, Ecublens, Suiza
+  \item \textbf{Versión:} 2.6 (8 de septiembre de 2026)
+  \item \textbf{Tamaño:} 21 MB (tutorial extenso con códigos y figuras)
+  \item \textbf{Clave bibliográfica:} \textbf{No está citado actualmente} en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaposter.md}
+  \item \textbf{Licencia:} Creative Commons 3.0 (no comercial, sin modificación, atribución requerida)
+\end{itemize}
+
+El tutorial está protegido por derechos de autor del autor. Para un póster científico basta con citarlo correctamente; no se deben reproducir extensos fragmentos de texto, código o figuras sin autorización.
+
+\section{Estructura general del tutorial}
+
+El tutorial está organizado en capítulos dedicados a ecuaciones hiperbólicas, aguas sombras, métodos numéricos y aplicaciones hidráulicas. Los capítulos más relevantes para el trabajo de Saint--Venant linealizado son:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Capítulo} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+1 & Hyperbolic equations & Problemas de Riemann para sistemas lineales, diagonalización, autovalores, autovectores, variables características (invariantes de Riemann). \\
+2 & The Saint-Venant equations & Ecuaciones de Saint--Venant (aguas sombras), matriz jacobiana, autovalores $\lambda = \bar u \pm \sqrt{gh}$, autovectores, invariantes de Riemann $s_1 = \bar u - 2\sqrt{gh}$, $s_2 = \bar u + 2\sqrt{gh}$, problema del rompedor de presa (dam break). \\
+3 & Numerical methods & Método de Godunov, descomposición de ondas, solucionadores aproximados de Riemann (Roe, HLL, f-wave), implementación en Clawpack. \\
+5 & Nonlinear scalar equations & Solucionadores aproximados, condiciones de entropía de Lax. \\
+6 & Solving the Saint-Venant equations & Solucionador exacto del problema de Riemann para aguas sombras, solucionador de Roe. \\
+7 & Systems with source terms & Solucionadores Roe, HLLC, formulación f-wave, ejemplo: dam break. \\
+8 & Dam-break problems & Dam break sobre lecho inclinado y horizontal, problema de Coulomb. \\
+9 & Saint-Venant and lock-release & Ecuaciones de Saint--Venant y problema de lock-release, ecuaciones escaladas, solución numérica. \\
+\bottomrule
+\end{tabular}
+\caption{Capítulos del tutorial de Clawpack y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:capitulos}
+\end{table}
+\section{Aporte concreto del tutorial a cada parte del póster}
+
+El póster se organiza en dos teoremas centrales y una simulación numérica, siguiendo la estructura del póster de Teyekpiti (Introducción $\rightarrow$ Planteamiento $\rightarrow$ Teoremas $\rightarrow$ Resultados numéricos $\rightarrow$ Conclusión). A continuación se detalla qué aporta el tutorial de Clawpack a cada bloque.
+
+\subsection{Marco teórico: sistema hiperbólico, autovalores y autovectores}
+
+El Cap. 1 (\emph{Hyperbolic equations}) desarrolla la teoría de sistemas hiperbólicos de leyes de conservación. Define un sistema lineal hiperbólico de la forma:
+
+\[
+\frac{\partial \mathbf{q}}{\partial t} + \mathbf{A} \frac{\partial \mathbf{q}}{\partial x} = \mathbf{S},
+\]
+
+donde $\mathbf{A}$ es una matriz $m \times m$ con autovalores reales y distintos $\lambda_i$, y autovectores derechos $\mathbf{w}_i$ e izquierdos $\mathbf{v}_i$ tales que $\mathbf{A}\mathbf{w}_i = \lambda_i \mathbf{w}_i$ y $\mathbf{v}_i \mathbf{A} = \lambda_i \mathbf{v}_i$ (ec. (1.2)).
+
+El Cap. 1.1.2 (\emph{Diagonalisation}) muestra cómo diagonalizar el sistema introduciendo las \emph{variables características} o \emph{variables de Riemann} $s_i = \mathbf{v}_i \cdot \mathbf{q}$, transformando el sistema acoplado en un sistema de $m$ ecuaciones desacopladas:
+
+\[
+\frac{\partial \mathbf{s}}{\partial t} + \mathbf{\Lambda} \frac{\partial \mathbf{s}}{\partial x} = \mathbf{0},
+\qquad \mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \dots, \lambda_m),
+\]
+
+donde $\mathbf{A} = \mathbf{R}\mathbf{\Lambda}\mathbf{R}^{-1}$ con $\mathbf{R} = [\mathbf{w}_1, \dots, \mathbf{w}_m]$ la matriz modal y $\mathbf{\Lambda}$ la matriz espectral (ec. (1.8)). Esta diagonalización es exactamente la base del Teorema 1 del póster (existencia y unicidad de la solución del problema de Riemann mediante diagonalización de la matriz de coeficientes).
+
+\subsection{Sistema de Saint--Venant: ecuaciones, matriz jacobiana y autovalores}
+
+El Cap. 2 (\emph{The Saint-Venant equations}) presenta las ecuaciones de Saint--Venant (aguas sombras) en forma conservativa:
+
+\[
+\frac{\partial h}{\partial t} + \frac{\partial (h\bar u)}{\partial x} = 0,
+\qquad
+\frac{\partial (h\bar u)}{\partial t} + \frac{\partial}{\partial x}\left(h\bar u^2 + \frac{1}{2}gh^2\right) = 0,
+\]
+
+donde $h$ es la profundidad, $\bar u$ la velocidad media en profundidad, y $g$ la gravedad (ecs. (2.1)--(2.2)).
+
+En forma tensorial $\partial_t \mathbf{q} + \mathbf{A}(\mathbf{q})\partial_x \mathbf{q} = \mathbf{0}$, con:
+
+\[
+\mathbf{q} = \begin{pmatrix} h \\ q \end{pmatrix}, \quad q = h\bar u,
+\qquad
+\mathbf{A} = \begin{pmatrix} 0 & 1 \\ -q^2/h^2 + gh & 2q/h \end{pmatrix},
+\]
+
+y autovalores:
+
+\[
+\lambda_1 = \bar u - c, \qquad \lambda_2 = \bar u + c, \qquad c = \sqrt{gh},
+\]
+
+con autovectores derechos:
+
+\[
+\mathbf{w}_1 = \begin{pmatrix} 1 \\ \bar u - c \end{pmatrix}, \qquad
+\mathbf{w}_2 = \begin{pmatrix} 1 \\ \bar u + c \end{pmatrix}.
+\]
+
+Estas fórmulas (ecs. (2.6)--(2.7)) proporcionan la estructura espectral del sistema de Saint--Venant, que es el fundamento del Teorema 1 del póster. En el caso linealizado alrededor de profundidad constante $H > 0$ y velocidad nula, $\bar u = 0$ y $c = \sqrt{gH} = a$, por lo que $\lambda_{1,2} = \mp a$, coincidiendo con la matriz $\mathbf{A} = \begin{pmatrix} 0 & H \\ g & 0 \end{pmatrix}$ del póster.
+
+\subsection{Invariantes de Riemann para Saint--Venant}
+
+El Cap. 2.1.2 (\emph{Characteristic form}) deriva las variables de Riemann (invariantes de Riemann) para las ecuaciones de Saint--Venant:
+
+\[
+s_1 = \bar u - 2\sqrt{gh}, \qquad s_2 = \bar u + 2\sqrt{gh}.
+\]
+
+Estas son constantes a lo largo de las características asociadas (ecs. (2.8)--(2.11)). En el caso linealizado del póster, estas se reducen a:
+
+\[
+v - \frac{a}{H}\eta, \qquad v + \frac{a}{H}\eta,
+\]
+
+transportadas a lo largo de las características $x - at$ y $x + at$. El tutorial proporciona la derivación conceptual de estos invariantes a partir de la forma característica del sistema.
+
+\subsection{Solución exacta del problema de Riemann: dam break}
+
+El Cap. 2.6 (\emph{Dam break problem}) trata el problema del rompedor de presa para aguas sombras con condiciones iniciales:
+
+\[
+h(x,0) = \begin{cases} h_l & x < 0, \\ h_r & x > 0, \end{cases}
+\qquad \bar u(x,0) = 0,
+\]
+
+con $h_l > h_r$. La solución tiene un estado intermedio $(h^*, q^*)$ separado del estado izquierdo por una rareflacción y del estado derecho por un choque. El tutorial deriva:
+
+\begin{itemize}
+  \item La condición de Rankine--Hugoniot para el choque: $\dot\sigma(\mathbf{q}^* - \mathbf{q}_r) = \mathbf{f}(\mathbf{q}^*) - \mathbf{f}(\mathbf{q}_r)$.
+  \item La velocidad de onda del choque y el flujo intermedio $q^*$.
+  \item La curva de rareflacción 1: $\bar u + 2\sqrt{gh} = \bar u^* + 2\sqrt{gh^*}$.
+  \item La estructura de cuatro ondas posibles: slow shock/rarefacción, discontinuidad de contacto, fast shock/rarefacción.
+\end{itemize}
+
+Este ejemplo es muy similar al caso numérico del abstract del póster ($H=10$ m, $g=9.8$ m/s$^2$, $x_0=500$ m, $(\eta_L,\eta_R)=(1.0,0.1)$ m, $v_L=v_R=0$).
+
+\subsection{Solucionador exacto y aproximado de Riemann para aguas sombras}
+
+El Cap. 6 (\emph{Solving the Saint-Venant equations}) presenta:
+\begin{itemize}
+  \item Un \emph{solucionador exacto} del problema de Riemann para aguas sombras (Cap. 6.2).
+  \item El \emph{solucionador de Roe} como aproximación (Cap. 6.3).
+\end{itemize}
+
+El Cap. 3 (\emph{Numerical methods}) describe métodos numéricos de volumen finito para sistemas hiperbólicos, incluyendo:
+\begin{itemize}
+  \item Método de Godunov (primer orden, upwind).
+  \item Descomposición de ondas (wave decomposition).
+  \item Solucionadores aproximados de Riemann: Roe, HLL, f-wave.
+  \item Métodos de alta resolución (MUSCL, PPM, TVD, ENO).
+  \item Implementación en Clawpack.
+\end{itemize}
+
+Estos métodos son directamente aplicables a la parte de simulación numérica del póster, donde se debe comparar la solución analítica con una aproximación numérica.
+
+\subsection{Aplicaciones: dam break y lock-release}
+
+El Cap. 8 trata problemas de dam break sobre lecho inclinado y horizontal, y el problema de Coulomb. El Cap. 9 trata el problema de lock-release con ecuaciones de Saint--Venant. Estos casos de estudio proporcionan ejemplos concretos de configuraciones iniciales y condiciones de contorno que pueden adaptarse al ejemplo numérico del póster.
+
+\section{Limitaciones importantes}
+
+Aunque el tutorial es muy completo y directamente aplicable, hay que tener en cuenta las siguientes limitaciones al usarlo para el póster:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Enfoque no lineal:} El tutorial trata principalmente el sistema de Saint--Venant \emph{no lineal}, cuyas autovalores son $\lambda = \bar u \pm \sqrt{gh}$ y dependen del estado. El póster trabaja con el sistema \emph{linealizado} alrededor de una profundidad constante $H > 0$ y velocidad nula, cuya matriz $\mathbf{A}$ es constante. Las fórmulas del tutorial deben simplificarse (poner $\bar u = 0$ y $h = H$) para encajar en el caso linealizado del póster.
+  \item \textbf{Invariantes diferentes:} El tutorial da $s_1 = \bar u - 2\sqrt{gh}$ y $s_2 = \bar u + 2\sqrt{gh}$ (no lineal). El póster usa las versiones linealizadas $v \pm (a/H)\eta$ con $a = \sqrt{gH}$. El tutorial sirve de guía conceptual, no de fuente literal de esas fórmulas lineales.
+  \item \textbf{Enfoque numérico vs. analítico:} El tutorial está centrado en métodos numéricos (volumen finito, solucionadores aproximados de Riemann, implementación en Clawpack). El póster se centra en la solución analítica exacta del problema de Riemann y sus invariantes. La parte numérica del tutorial sirve como referencia, no como contenido central.
+  \item \textbf{Código de Clawpack:} El tutorial incluye códigos de Fortran para Clawpack y GeoClaw. Estos códigos no son directamente reutilizables para el póster sin adaptación significativa.
+  \item \textbf{Derechos de autor:} El tutorial está bajo licencia Creative Commons 3.0 (no comercial, sin modificación, atribución requerida). Para el póster basta con citarlo; no se deben reproducir extensos fragmentos de texto, código o figuras sin permiso.
+  \item \textbf{No está citado actualmente:} El tutorial no aparece en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaposter.md}. Si se desea usarlo, hay que añadir la entrada bibliográfica correspondiente.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{tutorial\_clawpack.pdf} es una referencia teórica y numérica muy valiosa para el póster sobre ecuaciones de Saint--Venant linealizadas. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item La teoría general de sistemas hiperbólicos de leyes de conservación, diagonalización $\mathbf{A} = \mathbf{R}\mathbf{\Lambda}\mathbf{R}^{-1}$ y variables de Riemann (Cap. 1).
+  \item Las ecuaciones de Saint--Venant en forma conservativa, matriz jacobiana, autovalores $\lambda = \bar u \pm \sqrt{gh}$ y autovectores (Cap. 2).
+  \item Los invariantes de Riemann para Saint--Venant: $s_1 = \bar u - 2\sqrt{gh}$, $s_2 = \bar u + 2\sqrt{gh}$ (Cap. 2.1.2).
+  \item La solución exacta del problema de Riemann tipo dam break, con estado intermedio, rareflacción y choque (Cap. 2.6).
+  \item El solucionador exacto y el solucionador de Roe para aguas sombras (Cap. 6).
+  \item Una amplia gama de métodos numéricos (Godunov, Roe, HLL, f-wave, MUSCL, PPM, TVD, ENO) para la parte de simulación (Cap. 3).
+  \item Casos de estudio concretos: dam break sobre lecho inclinado/horizontal y lock-release (Cap. 8--9).
+\end{itemize}
+
+Se recomienda añadir este tutorial como referencia adicional en \texttt{resumen.tex} y \texttt{resumen.bib} si se desea reforzar el fundamento teórico y numérico del póster, especialmente para la parte de simulación numérica.
+
+\begin{thebibliography}{99}
+\bibitem{Ancey2026}
+Ancey, C.,
+\textit{Clawpack --- A tutorial for hydraulic applications},
+EPFL, Lausanne, Switzerland, version 2.6, 2026.
+url: \url{https://lhe.epfl.ch}.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{SaintVenant1871}
+Saint-Venant, M. de Barr\'e de,
+``Th\'eorie du mouvement non permanent des eaux avec applications
+aux crues des rivi\`eres et \`a l'introduction des mar\'ees dans leur lit,''
+\textit{Comptes rendus de l'Acad\'emie des Sciences de Paris},
+vol.~73, pp.~148--154, 237--240, 1871.
+\end{thebibliography}
+
+\end{document}
+

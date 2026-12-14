@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{10.1098@rspa.2002.0987.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el contenido del archivo \texttt{10.1098@rspa.2002.0987.pdf}, el artículo ``Exact solution of some hyperbolic systems with source terms'' de Vázquez-Cendón y Toro (\emph{Proc. R. Soc. Lond. A}, 2003, DOI 10.1098/rspa.2002.0987), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican las secciones relevantes, las fórmulas y conceptos transferibles, las citas ya presentes en \texttt{resumen.tex}, y las limitaciones derivadas del sistema inhomogéneo tratado en el artículo respecto al sistema homogéneo linealizado que se estudia en el póster.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{10.1098@rspa.2002.0987.pdf}
+  \item \textbf{Título:} Exact solution of some hyperbolic systems with source terms
+  \item \textbf{Autores:} M. E. Vázquez-Cendón y E. F. Toro
+  \item \textbf{Revista:} \emph{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences}, vol. 459, pp. 263--271, 2003
+  \item \textbf{DOI:} 10.1098/rspa.2002.0987
+  \item \textbf{Clave bibliográfica ya usada en el proyecto:} \texttt{Toro2003} (presente en \texttt{resumen.tex}, \texttt{resumen.bib} y \texttt{ideaporter.md})
+  \item \textbf{URL asociada (ideaporter.md):} \url{https://sci-hub.box/10.1098/rspa.2002.0987}
+\end{itemize}
+
+El artículo está publicado por The Royal Society. Para un póster científico basta con citarlo correctamente; no se deben reproducir extensos fragmentos de texto o figuras sin autorización.
+
+\section{Estructura general del artículo}
+
+El artículo tiene una extensión de 9 páginas y está organizado en cuatro secciones principales:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Sección} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+1 & Introduction & Contexto de métodos numéricos para leyes de conservación hiperbólicas con términos fuente; dam-break y aguas sombras. \\
+2 & Hyperbolic system with source terms & Metodología general para construir soluciones exactas de sistemas hiperbólicos inhomogéneos. \\
+3 & Application to the shallow-water equations & Aplicación concreta a las ecuaciones de aguas sombras linealizadas con fondo y ancho variables: matriz, autovalores, autovectores y solución exacta del problema de Riemann generalizado. \\
+4 & Conclusions & Resumen de resultados, comparación exacto vs numérico, y utilidad para el diseño de métodos numéricos. \\
+\bottomrule
+\end{tabular}
+\caption{Secciones del artículo de Vázquez-Cendón y Toro y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:secciones}
+\end{table}
+\section{Aporte concreto del artículo a cada parte del póster}
+
+El póster se organiza en dos teoremas centrales y una simulación numérica, siguiendo la estructura del póster de Teyekpiti (Introducción $\rightarrow$ Planteamiento $\rightarrow$ Teoremas $\rightarrow$ Resultados numéricos $\rightarrow$ Conclusión). A continuación se detalla qué aporta el artículo de Vázquez-Cendón y Toro a cada bloque.
+
+\subsection{Marco teórico: sistema hiperbólico con términos fuente}
+
+El artículo presenta una metodología general para construir soluciones exactas de sistemas hiperbólicos con términos fuente de la forma:
+
+\[
+\mathbf{q}_t + \mathbf{A}(\mathbf{q})\,\mathbf{q}_x = \mathbf{S}(\mathbf{q}, x, t),
+\]
+
+donde $\mathbf{S}$ representa los términos fuente o forzantes. En la sección 2 se fija el marco formal que permite tratar sistemas inhomogéneos, lo cual es directamente relevante porque el sistema de Saint--Venant linealizado con fondo y ancho variables es precisamente un sistema hiperbólico con términos fuente geométricos.
+
+\subsection{Sistema de aguas sombras linealizado: matriz, autovalores y autovectores}
+
+La sección 3 (\emph{Application to the shallow-water equations}) aplica la metodología al caso concreto de las ecuaciones de aguas sombras linealizadas en canales con elevación variable del lecho $b(x)$ y ancho variable $B(x)$. La matriz del sistema y los términos fuente se dan por:
+
+\[
+\bar{\mathbf A} =
+\begin{pmatrix}
+0 & \bar h \\[4pt]
+g & 0
+\end{pmatrix},
+\qquad
+\mathbf S(x) =
+\begin{pmatrix}
+-\dfrac{\bar h \bar u}{B(x)} B'(x) \\[8pt]
+-\dfrac{g \bar u}{B(x)} B'(x) - g \bar u \, b'(x)
+\end{pmatrix},
+\]
+
+con autovalores y autovectores:
+
+\[
+\lambda_1 = \bar u - c, \qquad \lambda_2 = \bar u + c, \qquad c = \sqrt{g\bar h},
+\]
+
+\[
+\mathbf r_1(x) =
+\begin{pmatrix}
+1 \\[4pt]
+-\bar u(2\bar u + c)\log\!\left(\dfrac{B(x)}{2c\lambda_1 B(x_I)}\right) + \dfrac{g(b(x)-b(x_I))}{2c\lambda_1}
+\end{pmatrix},
+\qquad
+\mathbf r_2(x) =
+\begin{pmatrix}
+1 \\[4pt]
+\bar u(2\bar u - c)\log\!\left(\dfrac{B(x)}{2c\lambda_2 B(x_I)}\right) + \dfrac{g(b(x)-b(x_I))}{2c\lambda_2}
+\end{pmatrix}.
+\]
+
+Estas fórmulas (ecuaciones (3.1)--(3.4) del artículo) proporcionan la estructura matricial y espectral del sistema de aguas sombras linealizado, que es el fundamento del Teorema 1 del póster (existencia y unicidad de la solución del problema de Riemann mediante diagonalización de la matriz de coeficientes).
+
+\subsection{Solución exacta del problema de Riemann generalizado}
+
+El artículo resuelve exactamente un \emph{problema de Riemann generalizado} para las ecuaciones de aguas sombras linealizadas con fuente debida a la elevación del lecho. Las soluciones para la profundidad $h(x,t)$ y la velocidad $u(x,t)$ son de la forma:
+
+\[
+h(x,t) =
+\begin{cases}
+h_\ell + \alpha x - \alpha t \bar u, & x/t < \lambda_1, \\[6pt]
+\dfrac{1}{2}(h_\ell + h_r) + \alpha x - \alpha t \bar u, & \lambda_1 < x/t < \lambda_2, \\[8pt]
+h_r + \alpha x - \alpha t \bar u, & x/t > \lambda_2,
+\end{cases}
+\]
+
+\[
+u(x,t) =
+\begin{cases}
+0, & x/t < \lambda_1, \\[6pt]
+-\dfrac{c}{2\bar h}(h_r - h_\ell), & \lambda_1 < x/t < \lambda_2, \\[8pt]
+0, & x/t > \lambda_2.
+\end{cases}
+\]
+
+Estas expresiones (ecuaciones (3.11)--(3.13)) ilustran cómo se construye la solución exacta por regiones separadas por las características, con un estado intermedio entre las dos ondas. Aunque el póster trabaja con el caso homogéneo (sin términos fuente) y datos piecewise constantes, la estructura de dos ondas y el estado intermedio estrella son directamente transferibles.
+
+\subsection{Transformación a sistema homogéneo}
+
+El artículo introduce un cambio de variables que transforma el sistema inhomogéneo en uno homogéneo:
+
+\[
+\chi = x - \frac{1}{2} g \alpha t^2, \qquad \tau = t,
+\]
+
+con la relación entre las soluciones:
+
+\[
+h(x,t) = \tilde h(x,t) - b(x) - \alpha t \bar u, \qquad
+u(x,t) = \tilde u(x,t).
+\]
+
+Estas relaciones (ecuaciones (3.14)--(3.16)) son especialmente útiles para el póster porque permiten conectar la solución del problema inhomogéneo con la solución del problema homogéneo asociado, que es precisamente el caso que se estudia en `resumen.tex` (matriz constante $\mathbf A$, sin términos fuente).
+
+\subsection{Validación numérica: solución exacta vs numérica}
+
+La sección 4 (Conclusiones) menciona que el artículo resuelve un problema test numérico y compara la solución exacta con la solución numérica, ilustrando una de las potenciales utilidades de las soluciones exactas: evaluar el rendimiento de métodos numéricos. Esto sirve de modelo directo para la parte de simulación numérica del póster, donde se debe ilustrar y validar la solución analítica con una aproximación numérica.
+
+\section{Citas a \texttt{Toro2003} ya presentes en el proyecto}
+
+En el archivo \texttt{resumen.tex} la referencia \texttt{Toro2003} se cita en:
+
+\begin{itemize}
+  \item \textbf{Línea 149:} ``This distinction identifies the model to which each invariant applies~\cite{Toro2003,Toro2024}.'' (distinción entre los invariantes del sistema no lineal y los del sistema linealizado).
+\end{itemize}
+
+En \texttt{ideaposter.md} también aparece la entrada bibliográfica completa con su URL.
+
+\section{Limitaciones importantes}
+
+Aunque el artículo es muy relevante, hay que tener en cuenta las siguientes limitaciones al usarlo para el póster:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Inhomogéneo vs. homogéneo:} El artículo trata el sistema de aguas sombras linealizado \emph{con términos fuente} (fondo variable $b(x)$ y ancho variable $B(x)$), mientras que el póster trabaja con el sistema \emph{homogéneo} (sin términos fuente, coeficientes constantes, matriz $\mathbf A$ constante). Las fórmulas del artículo deben simplificarse (poner $b'(x)=0$ y $B'(x)=0$) para encajar en el caso homogéneo del póster.
+  \item \textbf{Problema de Riemann generalizado vs. clásico:} El artículo resuelve un problema de Riemann \emph{generalizado} (distribución lineal inicial, no piecewise constante), mientras que el póster usa el problema de Riemann clásico con datos piecewise constantes separados en $x=x_0$.
+  \item \textbf{Terminología:} El artículo no usa la expresión ``Saint--Venant''; habla de \emph{shallow-water equations}.
+  \item \textbf{Invariantes de Riemann:} El artículo \textbf{no menciona explícitamente ``Riemann invariants''} (0 coincidencias en el texto). Habla de \emph{characteristic variables} ($\tilde q_1, \tilde q_2$), que son conceptos relacionados pero no idénticos a los invariantes del Teorema 2 del póster.
+  \item \textbf{Derechos de autor:} El artículo está publicado por The Royal Society. Para el póster basta con citarlo; no se deben reproducir grandes fragmentos de texto o figuras sin permiso.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{10.1098@rspa.2002.0987.pdf} es una referencia teórica valiosa para el póster sobre ecuaciones de Saint--Venant linealizadas. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item La matriz del sistema de aguas sombras linealizado y sus autovalores/autovectores (sección 3, ec. (3.1)--(3.2)).
+  \item La solución exacta de un problema de Riemann para este sistema (sección 3, ec. (3.11)--(3.13)).
+  \item La transformación que reduce el caso inhomogéneo al homogéneo (ec. (3.14)--(3.16)), útil para conectar con la formulación homogénea del póster.
+  \item El modelo de comparación solución exacta vs numérica para la parte de simulación (sección 4).
+\end{itemize}
+
+Está ya citado como \texttt{Toro2003} en \texttt{resumen.tex} y \texttt{ideaporter.md}, y se recomienda mantenerlo como referencia secundaria junto con \texttt{LeVeque2020} y \texttt{Toro2024}.
+
+\begin{thebibliography}{99}
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+\end{thebibliography}
+
+\end{document}
+

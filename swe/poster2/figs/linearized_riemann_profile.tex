@@ -1,0 +1,42 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{times}
+\usepackage[per-mode=symbol]{siunitx}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\definecolor{brandburgundy}{RGB}{141,19,28}
+
+\begin{document}
+\small
+\begin{tikzpicture}[x=0.18mm,y=2.4cm,>=stealth,line cap=round,line join=round,
+    every node/.style={font=\Large}]
+    % Depth profile: shade the three constant states and mark the wave fronts.
+    \fill[blue!9] (0,0) -- (252.5,0) -- (252.5,1) -- (0,1) -- cycle;
+    \fill[brandburgundy!8] (252.5,0) -- (747.5,0) -- (747.5,0.55) -- (252.5,0.55) -- cycle;
+    \fill[blue!5] (747.5,0) -- (1000,0) -- (1000,0.1) -- (747.5,0.1) -- cycle;
+    \draw[->] (0,0) -- (1000,0) node[right] {$x\ (\si{\metre})$};
+    \draw[->] (0,0) -- (0,1.3) node[above] {$\eta\ (\si{\metre})$};
+    \draw[brandburgundy,very thick]
+        (0,1) -- (252.5,1) -- (252.5,0.55) -- (747.5,0.55) -- (747.5,0.1) -- (1000,0.1);
+    \node[left] at (0,1) {$1.0$};
+    \node[left] at (0,0.55) {$0.55$};
+    \node[left] at (0,0.1) {$0.1$};
+    \node[font=\LARGE\bfseries,fill=white,inner sep=1.5pt] at (126,1.17) {$Q_{\mathrm L}$};
+    \node[font=\LARGE\bfseries,fill=white,inner sep=1.5pt] at (500,0.72) {$Q^{\ast}$};
+    \node[font=\LARGE\bfseries,fill=white,inner sep=1.5pt] at (874,0.27) {$Q_{\mathrm R}$};
+    \draw[densely dashed,gray] (252.5,0) -- (252.5,-1.55);
+    \draw[densely dashed,gray] (747.5,0) -- (747.5,-1.55);
+    \draw (252.5,0) -- (252.5,-0.06);
+    \draw (747.5,0) -- (747.5,-0.06);
+    \node[below] at (252.5,-0.06) {$252.5$};
+    \node[below] at (747.5,-0.06) {$747.5$};
+    % Velocity profile for the same left, intermediate, and right states.
+    \fill[brandburgundy!9] (252.5,-1.55) -- (252.5,-1.1045) -- (747.5,-1.1045) -- (747.5,-1.55) -- cycle;
+    \draw[->] (0,-1.55) -- (0,-0.7) node[above] {$v\ (\si{\metre\per\second})$};
+    \draw[->] (0,-1.55) -- (1000,-1.55);
+    \draw[brandburgundy,very thick]
+        (0,-1.55) -- (252.5,-1.55) -- (252.5,-1.1045) -- (747.5,-1.1045) -- (747.5,-1.55) -- (1000,-1.55);
+    \node[left] at (0,-1.55) {$0$};
+    \node[left] at (0,-1.1045) {$0.4455$};
+    \node[below] at (1000,-1.55) {$1000$};
+\end{tikzpicture}
+\end{document}

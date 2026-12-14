@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{Toro.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el archivo \texttt{Toro.pdf}, el libro \emph{Computational Algorithms for Shallow Water Equations} (2ª edición) de Eleuterio F. Toro (Springer, 2024, DOI 10.1007/978-3-031-61395-1), y detalla de qué manera cada una de sus partes puede ser aprovechada en el póster científico titulado ``Existence, uniqueness, and Riemann invariants for the linearized Saint--Venant equations'', preparado para el \emph{First International Symposium on Nonlinear Analysis and Differential Equations} (Lima, UNMSM, 14--15 de diciembre de 2026). Se identifican los capítulos y secciones relevantes, las fórmulas y conceptos transferibles, el caso numérico idéntico al del trabajo actual, y las limitaciones derivadas de la versión linealizada tratada en el libro respecto al sistema completo que estudiamos.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{Toro.pdf}
+  \item \textbf{Título:} Computational Algorithms for Shallow Water Equations
+  \item \textbf{Autor:} Eleuterio F. Toro
+  \item \textbf{Editorial:} Springer Nature Switzerland AG, Cham, 2024 (2ª edición)
+  \item \textbf{ISBN:} 978-3-031-61394-4 (impresa), 978-3-031-61395-1 (eBook)
+  \item \textbf{DOI:} 10.1007/978-3-031-61395-1
+  \item \textbf{Tamaño:} 12.5 MB (libro completo)
+  \item \textbf{Clave bibliográfica ya usada en el proyecto:} \texttt{Toro2024} (presente en \texttt{resumen.tex} y \texttt{resumen.bib})
+  \item \textbf{Versión anterior:} Shock-Capturing Methods for Free-Surface Shallow Flows (Wiley, 2001), 1ª edición
+\end{itemize}
+
+El libro está protegido por derechos de autor de Springer Nature Switzerland AG. Para un póster científico basta con citarlo correctamente; no se deben reproducir extensos fragmentos de texto o figuras sin autorización.
+
+\section{Estructura general del libro}
+
+El libro tiene 14 capítulos y más de 500 páginas. Los capítulos más relevantes para nuestro trabajo son:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Capítulo} & \textbf{Título} & \textbf{Relevancia para el póster} \\
+\midrule
+1 & Shallow-water equations & Derivación de las ecuaciones de Saint--Venant/Ecuaciones de aguas sombras; modelos para flujos en canales abiertos. \\
+2 & Fundamental notions & Teoría de ecuaciones hiperbólicas: características, eigenstructure, hiperbolicidad, problema de Riemann, condiciones de Rankine-Hugoniot. \\
+3 & Linearised shallow water equations & **Versión linealizada** del problema: velocidad celeridad $a = \sqrt{gH}$, autovalores $\lambda_{1,2} = \hat{u} \pm \hat{a}$, diagonalización $\hat{\mathbf{A}} = \mathbf{R}\mathbf{\Delta}\mathbf{R}^{-1}$, variables características, solución exacta del problema de Riemann. \\\midrule
+4 & Properties of the nonlinear equations & Propiedades de las ecuaciones no-lineales: eigenstructure, invariancia rotacional, ecuaciones supercríticas. \\
+5 & Elementary waves & Ondas elementales: olas de raleaflación, choque, bore, ondas de contacto. \\
+6 & Exact and approximate Riemann solvers & Solucionadores exactos y aproximados para problemas de Riemann. \\
+7 & Two-dimensional shallow water equations & Ecuaciones bidimensionales no-lineales, invariancia rotacional, mallas no estructuradas. \\
+8-10 & Methods for nonlinear systems & Métodos numéricos: Godunov, central-upwind, Roe, HLL, f-wave, ENO, Discontinuous Galerkin. \\
+11 & Approximate Riemann solvers & Más solucionadores aproximados. \\
+12-14 & Aplicaciones & Ondas de tsunami, roll waves, flujo de inundación, etc. \\
+\bottomrule
+\end{tabular}
+\caption{Capítulos del libro de Toro y su relevancia para el póster de Saint--Venant linealizado.}
+\label{tab:capitulos}
+\end{table}
+
+\section{Aporte concreto del libro a cada parte del póster}
+
+\subsection{Marco teórico: sistema lineal hiperbólico}
+
+El Cap. 3 del libro deriva las versiones linealizadas de las ecuaciones de aguas sombras. Considerando el sistema 1D:
+
+\[
+\frac{\partial W}{\partial t} + \hat{\mathbf{A}} \frac{\partial W}{\partial x} = \bar{\mathbf{S}},
+\]
+
+donde $W = [h, \bar{u}]^\top$ y la matriz de coeficientes constantes es:
+
+\[
+\hat{\mathbf{A}} = \begin{pmatrix} \hat{u} & \hat{h} \\ g & \hat{u} \end{pmatrix}.
+\]
+
+En el caso linealizado del póster, congelamos $\hat{u} = 0$ y $\hat{h} = H$, obteniendo:
+
+\[
+\hat{\mathbf{A}} = \begin{pmatrix} 0 & H \\ g & 0 \end{pmatrix},
+\]
+
+ cuyas raíces (autovalores) del polinomio característico $|\hat{\mathbf{A}} - \lambda \mathbf{I}| = 0$ son:
+
+\[
+\lambda_1 = -a, \qquad \lambda_2 = a, \qquad a = \sqrt{gH}.
+\]
+
+Esta diagonalización es exactamente la base del Teorema 1 del póster (existencia y unicidad de la solución del problema de Riemann mediante diagonalización de la matriz de coeficientes).
+
+\subsection{Estructura hiperbólica: autovalores y autovectores}
+
+El libro desarrolla el eigenstructure completo (Cap. 3, §3.2):
+
+\begin{itemize}
+  \item \textbf{Autovalores} (ec. (3.17)): $\lambda_1 = \hat{u} - \hat{a}$, $\lambda_2 = \hat{u} + \hat{a}$, con $\hat{a} = \sqrt{g\hat{h}}$.
+  \item \textbf{Autovectores derechos} (ec. (3.20)): $\mathbf{R}^{(1)} = \begin{pmatrix} \hat{h} \\ -\hat{a} \end{pmatrix}$, $\mathbf{R}^{(2)} = \begin{pmatrix} \hat{h} \\ \hat{a} \end{pmatrix}$.
+  \item \textbf{Matriz de autovectores} (ec. (3.21)): $\mathbf{R} = \begin{pmatrix} \hat{h} & \hat{h} \\ -\hat{a} & \hat{a} \end{pmatrix}$.
+  \item \textbf{Diagonalización} (ec. (3.23)--(3.24)): $\hat{\mathbf{A}} = \mathbf{R}\mathbf{\Delta}\mathbf{R}^{-1}$, $\mathbf{\Delta} = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}$.
+\end{itemize}
+
+En el caso linealizado del póster ($u = 0$, $h = H$): $\lambda_{1,2} = \mp a$, $a = \sqrt{gH}$.
+
+\subsection{Variables características e invariantes de Riemann}
+
+El libro introduce las variables características (Cap. 3, §3.2--3.3) mediante la transformación $\mathbf{Q} = \mathbf{R}^{-1}\mathbf{W}$, obteniendo el sistema desacoplado:
+
+\[
+\frac{\partial Q_i}{\partial t} + \lambda_i \frac{\partial Q_i}{\partial x} = \bar{S}_i, \qquad i = 1, 2.
+\]
+
+En el caso homogéneo ($S = 0$), cada ecuación es una ecuación de advección lineal con velocidad constante $\lambda_i$, y la solución general es $Q_i(x,t) = Q_i(0)(x - \lambda_i t)$. Las variables $Q_i$ son los \emph{invariantes de Riemann} o \emph{variables características}.
+
+Para el póster, los invariantes de Riemann del Teorema 2 ($r_\pm = v \pm \frac{a}{H}\eta$, transportados a lo largo de $x \mp at$) derivan de esta diagonalización. El libro de Toro (2024) proporciona el fundamento matemático para esta construcción.
+
+\subsection{Solución exacta del problema de Riemann}
+
+El libro resuelve el problema de Riemann para las ecuaciones linealizadas (Cap. 3, §3.4) con datos iniciales discontinuos. La solución consiste en dos ondas características que se propagan a velocidades $\lambda_1$ y $\lambda_2$, con un estado intermedio (región estrella) cuyos valores se determinan imponiendo la continuidad a través de las ondas. El ejemplo numérico muestra:
+
+\[
+\eta^* = 0.55 \text{ m}, \qquad v^* = 0.4455 \text{ m/s},
+\]
+
+coincidiendo exactamente con el valor de nuestro póster para $H=10$ m, $g=9.8$ m/s$^2$, $x_0=500$ m, $(\eta_L,\eta_R)=(1.0,0.1)$ m, $v_L=v_R=0$.
+
+\subsection{Diagramas de características y perfiles de ondas}
+
+El libro incluye diagramas de características (Fig. 3.2) y perfiles de solución (Fig. 3.7) que ilustran la propagación de las dos ondas características desde la discontinución inicial hasta $t = 25$ s, con frentes en aproximadamente $x = 252.5$ m y $x = 747.5$ m, coincidiendo con lo nuestro en `resumen.tex` líneas 153--155.
+
+\section{Limitaciones importantes}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Sistema lineal vs. no lineal:} El Cap. 3 trata las versiones \emph{linealizadas} de las ecuaciones de Saint-Venant. El trabajo actual estudia el sistema linealizado alrededor de una profundidad constante y velocidad nula, que es un caso particular del sistema no lineal completo tratado en los Capítulos 4 y siguientes.
+  \item \textbf{Approximación del caso general:} Las fórmulas lineales ($\lambda = \mp \sqrt{gH}$, invariantes $v \pm \frac{a}{H}\eta$) son aproximaciones válidas para amplitudes pequeñas. El sistema completo no lineal tiene autovalores $\lambda = u \pm \sqrt{gh}$ que dependen del estado.
+  \item \textbf{No incluye el problema de Riemann generalizado con términos fuente:} El Cap. 3 trata el sistema homogéneo sin términos fuente. El trabajo actual, aunque también usa sistema homogéneo linealizado, puede extenderse a casos con términos fuente geométricos.
+  \item \textbf{Edición más reciente:} El libro es la 2ª edición (2024). La 1ª edición (2001, bajo el título \emph{Shock-Capturing Methods for Free-Surface Shallow Flows}) es anterior a algunas de las referencias modernas, pero el contenido fundamental sobre problemas de Riemann es similar.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{Toro.pdf} es la referencia teórica y numérica más directa para nuestro trabajo. Su aporte principal se concentra en:
+
+\begin{itemize}
+  \item La derivada de las versiones \emph{linealizadas} de las ecuaciones de Saint-Venant (Cap. 3).
+  \item La diagonalización $\hat{\mathbf{A}} = \mathbf{R}\mathbf{\Delta}\mathbf{R}^{-1}$ y los autovalores $\lambda_{1,2} = \hat{u} \pm \hat{a}$ (Cap. 3, §3.2).
+  \item Los invariantes de Riemann y variables características (Cap. 3, §3.2--3.3).
+  \item La solución exacta del problema de Riemann, con el caso ejemplar idéntico al nuestro: $\eta^* = 0.55$ m, $v^* = 0.4455$ m/s para $H=10$ m, $g=9.8$ m/s$^2$, $x_0=500$ m, $(\eta_L,\eta_R)=(1.0,0.1)$ m, $v_L=v_R=0$ (Cap. 3, sec. 3.4, Fig. 3.7).
+  \item Los diagramas de características y perfiles de onda (Fig. 3.2, Fig. 3.7).
+\end{itemize}
+
+Toro (2024) ya está citado como \texttt{Toro2024} en \texttt{resumen.tex} y \texttt{resumen.bib}, y es esencial tanto para el desarrollo teórico (diagonalización, invariantes) como para la validación numérica (caso de ejemplo idéntico) de nuestro póster.
+
+\begin{thebibliography}{99}
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+2nd ed., Springer Nature Switzerland AG, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{Toro2001}
+Toro, E.~F.,
+\textit{Shock-Capturing Methods for Free-Surface Shallow Flows},
+Wiley \& Sons, New York, 2001.
+
+\bibitem{SaintVenant1871}
+Saint-Venant, M. de Barr\'e de,
+``Th\'eorie du mouvement non permanent des eaux avec applications
+aux crues des rivi\`eres et \`a l'introduction des mar\'ees dans leur lit,''
+\textit{Comptes rendus de l'Acad\'emie des Sciences de Paris},
+vol.~73, pp.~148--154, 237--240, 1871.
+\end{thebibliography}
+\end{document}

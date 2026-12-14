@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{mathtools}
+
+\definecolor{brandburgundy}{RGB}{141,19,28}
+\definecolor{leftregion}{RGB}{249,235,235}
+\definecolor{middleregion}{RGB}{231,244,247}
+\definecolor{rightregion}{RGB}{245,239,228}
+\definecolor{axiscolor}{RGB}{65,75,84}
+\definecolor{waveblue}{RGB}{36,123,160}
+
+\begin{document}
+\begin{tikzpicture}[x=2.4cm,y=3.6cm,>=stealth]
+    \fill[leftregion] (-1.42,0) -- (0,0) -- (-1.18,1.18) -- (-1.42,1.18) -- cycle;
+    \fill[middleregion] (0,0) -- (-1.18,1.18) -- (1.18,1.18) -- cycle;
+    \fill[rightregion] (0,0) -- (1.42,0) -- (1.42,1.18) -- (1.18,1.18) -- cycle;
+
+    \draw[axiscolor,->,line width=1.1pt] (-1.48,0) -- (1.52,0) node[right,font=\Large] {$x$};
+    \draw[axiscolor,->,line width=1.1pt] (0,0) -- (0,1.34) node[above,font=\Large] {$t$};
+    \draw[brandburgundy,->,line width=2pt] (0,0) -- (-1.18,1.18);
+    \draw[waveblue,->,line width=2pt] (0,0) -- (1.18,1.18);
+    \fill[brandburgundy] (0,0) circle (1.8pt);
+
+    \node[fill=white,inner sep=2pt,font=\Large] at (-1.12,0.45) {$Q_{\text{L}}$};
+    \node[fill=white,inner sep=2pt,font=\Large] at (0,0.43) {$Q^{\ast}$};
+    \node[fill=white,inner sep=2pt,font=\Large] at (1.12,0.45) {$Q_{\text{R}}$};
+    \node[align=center,fill=white,inner sep=2pt,font=\Large] at (-0.72,0.84)
+    {$\lambda_{1}=-a$\\$x=x_{0}-at$};
+    \node[align=center,fill=white,inner sep=2pt,font=\Large] at (0.72,0.84)
+    {$\lambda_{2}=a$\\$x=x_{0}+at$};
+    \node[below=3pt,inner sep=1pt,font=\Large] at (0,0) {$x_{0}$};
+\end{tikzpicture}
+\end{document}

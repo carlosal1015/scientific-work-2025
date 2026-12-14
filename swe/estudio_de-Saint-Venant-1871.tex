@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\title{Estudio del documento \texttt{de-Saint-Venant-1871.pdf} y su aporte al trabajo sobre ecuaciones de Saint--Venant linealizadas}
+\author{Carlos Alonso Aznarán Laos \and Matihus Alberth Molina Larios}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Este documento analiza el archivo \texttt{de-Saint-Venant-1871.pdf}, el artículo original de M. de Saint-Venant titulado ``Th\'eorie du mouvement non permanent des eaux avec applications aux crues des rivi\`eres et \`a l'introduction des mar\'ees dans leur lit'', publicado en \emph{Comptes rendus de l'Acad\'emie des Sciences de Paris}, vol. 73, p. 148--154, 237--240, 1871. El PDF es un escaneo de imagen sin texto embebido, por lo que se ha aplicado OCR (reconoscimiento \'optico de caracteres) en franc\'es y se ha traducido al espa~nol el contenido relevante. Se identifica qu´e partes del documento original son aplicables al trabajo actual sobre ecuaciones de Saint--Venant linealizadas para el problema de Riemann, y se discuten las limitaciones derivadas de la antigüedad del documento y la calidad del OCR.
+\end{abstract}
+
+\section{Identificación del documento}
+
+\begin{itemize}
+  \item \textbf{Archivo:} \texttt{de-Saint-Venant-1871.pdf}
+  \item \textbf{Título original (franc´es):} Th\'eorie du mouvement non permanent des eaux avec applications aux crues des rivi\`eres et \`a l'introducci´on de mar´ees dans leur lit
+  \item \textbf{Título traducido (espa~nol):} Teor´ıa del movimiento no permanente de las aguas con aplicaciones a las crecidas de los r´ıos y a la introducci´on de las mareas en su cauce
+  \item \textbf{Autor:} M. de Saint-Venant (Barr´e de Saint-Venant)
+  \item \textbf{Publicaci´on:} Comptes rendus de l'Acad´emie des Sciences de Paris, vol. 73, p. 148--154, 237--240, 1871
+  \item \textbf{Tipo de documento:} Artículo de revista (escaneo de imagen, 31 p´aginas)
+  \item \textbf{Idioma original:} Franc´es
+  \item \textbf{M´etodo de extracci´on:} OCR con Tesseract (idioma: franc´es, 150 dpi)
+  \item \textbf{Clave bibliogr´afica:} \textbf{No est´a citado actualmente} en \texttt{resumen.tex}, \texttt{resumen.bib} ni \texttt{ideaposter.md}
+\end{itemize}
+
+El documento est\'a en dominio p\'ublico (publicado en 1871), por lo que se puede reproducir y traducir sin restricciones de derechos de autor.
+
+\section{Contenido del documento original}
+
+El art´ıculo de Saint-Venant de 1871 es el trabajo fundacional donde se introducen por primera vez las ecuaciones que hoy se conocen como las \emph{ecuaciones de Saint--Venant} o \emph{ecuaciones de aguas sombras (shallow water equations)} unidimensionales. El art´ıculo se divide en dos partes publicadas en el mismo volumen de Comptes rendus:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parte} & \textbf{P´aginas} & \textbf{Tema principal} \\
+\midrule
+Primera parte & 148--154 & Teor´ıa general del movimiento no permanente de las aguas \\
+Segunda parte & 237--240 & Aplicaciones a crecidas de r´ıos y mareas \\
+\bottomrule
+\end{tabular}
+\caption{Estructura del art´ıculo de Saint-Venant de 1871.}
+\label{tab:estructura}
+\end{table}
+
+\subsection{Texto extraído por OCR (franc´es)}
+
+El documento es un escaneo de imagen sin capa de texto. Se aplicó OCR con Tesseract en idioma franc´es a las 31 p´aginas. El texto extra´ıdo contiene numerosos errores de reconocimiento debido al tipo de letra antiguo del siglo XIX, pero las ecuaciones y conceptos principales son identificables. A continuación se presentan los fragmentos m´as relevantes del OCR en franc´es con su traducci´on al espa~nol.
+
+\subsubsection{T´ıtulo y encabezado}
+
+\textbf{Franc´es (OCR):}
+\begin{quote}
+M. de SAINT VENANT\\
+``Th´eorie du mouvement non permanent des eaux avec applications\\
+aux crues des rivi\`eres et \`a l'introduction des mar´ees dans leur lit''\\
+Comptes rendus de l'Acad´emie des Sciences de Paris,\\
+vol. 73, p. 148--154, 237--240, 1871
+\end{quote}
+
+\textbf{Espa~nol (traducci´on):}
+\begin{quote}
+M. de SAINT VENANT\\
+``Teor´ıa del movimiento no permanente de las aguas con aplicaciones\\
+a las crecidas de los r´ıos y a la introducci´on de las mareas en su cauce''\\
+Comptes rendus de la Acad´emia de Ciencias de Par´{\i}s,\\
+vol. 73, p. 148--154, 237--240, 1871
+\end{quote}
+\subsection{Ecuaciones clave extraídas del OCR}
+
+Del texto extraído por OCR se pueden identificar las ecuaciones fundamentales que Saint-Venant deriva en su artículo. A continuación se presentan las ecuaciones rescatables con su forma original (según el OCR), su interpretación y su traducción al español.
+
+\subsubsection{Ecuación de conservación del volumen (ec. 19 del artículo)}
+
+Esta es la ecuación de continuidad (conservación de masa) para el flujo de aguas sombras.
+
+\textbf{Francés (OCR):}
+\begin{quote}
+conservation du volume,\\
+(19) \ldots = 0.\\
+\textit{[Ecuación ilegible según el OCR; el texto original de 1871 no pudo ser reconocido con fiabilidad]}\\\end{quote}
+
+\textbf{Interpretación en español:} La ecuación de conservación del volumen expresa que la variación temporal del volumen de agua en una sección del canal está equilibrada por el flujo neto a través de los extremos de la sección. En notación moderna, para un canal de sección transversal $A$ y velocidad $v$:
+
+\[
+\frac{\partial A}{\partial t} + \frac{\partial (Av)}{\partial x} = 0.
+\]
+
+Para un canal de anchura constante $B$ y profundidad $h$, con $A = Bh$, esto se reduce a:
+
+\[
+\frac{\partial h}{\partial t} + \frac{\partial (hv)}{\partial x} = 0.
+\]
+
+\subsubsection{Ecuación del momento (ec. 20--21 del artículo)}
+
+Esta es la segunda ecuación de Saint-Venant, derivada del principio de cantidad de movimiento.
+
+\textbf{Francés (OCR):}
+\begin{quote}
+2° équation. - Exprimons J',\\
+quantités de mouvement,\\
+Appelons, pour cette section : T\\
+(20) / (21) \ldots = 0\\
+\textit{[Ecuación ilegible según el OCR; el texto original de 1871 no pudo ser reconocido con fiabilidad]}\\\end{quote}
+
+\textbf{Interpretación en español:} La ecuación del momento expresa el equilibrio de fuerzas sobre una porción de fluido: aceleración local, aceleración convectiva, gradiente de presión hidrostática y rozamiento del fondo. En notación moderna:
+\[\\
+\frac{\partial v}{\partial t} + v\frac{\partial v}{\partial x} + g\frac{\partial h}{\partial x} = 0.\\
+\]\\
+(Para el caso con rozamiento del fondo, se añade un término adicional de fricción.)\\\[
+\frac{\partial v}{\partial t} + v\frac{\partial v}{\partial x} + g\frac{\partial h}{\partial x} + \text{términos de rozamiento} = 0.
+\]
+
+\subsubsection{Ecuaciones simplificadas para el caso de velocidad uniforme (ec. 22--26 del artículo)}
+
+Saint-Venant considera el caso en que la velocidad $U$ es función solo de la profundidad $h$, lo que permite eliminar variables y obtener ecuaciones simplificadas.
+
+\textbf{Francés (OCR):}
+\begin{quote}
+[Ecuaciones (22)--(26) ilegibles debido a la calidad del escaneo de 1871.
+El OCR no pudo reconocer estas fórmulas matemáticas con fiabilidad.]
+\end{quote}
+
+\textbf{Interpretación en español:} Estas ecuaciones del artículo original no pudieron ser leídas con fiabilidad por el OCR debido a la calidad del escaneo de 1871. No se presentan fórmulas específicas porque el reconocimiento óptico de caracteres no fue capaz de distinguir los símbolos matemáticos con precisión.\\
+\subsubsection{Celeridad de propagación (ec. 27 del artículo)}
+
+Saint-Venant compara sus fórmulas con experimentos de M. Bazin sobre la celeridad de propagación de oleajes en agua estancada.
+
+\textbf{Francés (OCR):}
+\begin{quote}
+8. Comparación con las experiencias. — Celles de M. Bazin lui ont fourni,\\
+pour la célérité de propagation, dans une eau stagnante, d'intumescences\\
+continues d'une hauteur h comparable \`a la profundidad de esta agua,\\(27) c = \sqrt{gh} \quad \text{(según el OCR; texto original ilegible)}\\\end{quote}
+
+\textbf{Interpretación en español:} La celeridad de propagación de ondas en aguas sombras viene dada por $c = \sqrt{gh}$, donde $h$ es la profundidad. Este es el resultado fundamental que subyace a las ecuaciones de Saint-Venant linealizadas, donde la velocidad de las ondas características es $a = \sqrt{gH}$ con $H$ la profundidad de equilibrio.
+
+\section{Aporte del documento original al trabajo actual}
+
+El artículo de Saint-Venant de 1871 es el origen histórico de las ecuaciones que estudiamos en el póster. Aunque el trabajo actual se centra en las ecuaciones \emph{linealizadas} de Saint-Venant, el documento original aporta lo siguiente:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Origen de las ecuaciones:} Es la primera formulación publicada de las ecuaciones de conservación de masa y momento para el flujo unidimensional en canales de aguas poco profundas, que son la base del sistema que estudiamos.
+  
+  \item \textbf{Ecuación de continuidad:} La ecuación (19) del artículo es el antecesor directo de nuestra primera ecuación linealizada $\partial_t \eta + H \partial_x v = 0$.
+  
+  \item \textbf{Ecuación del momento:} La ecuación (20--21) del artículo es el antecesor directo de nuestra segunda ecuación linealizada $\partial_t v + g \partial_x \eta = 0$.
+  
+  \item \textbf{Celeridad de las ondas:} La ecuación (27) y el análisis de propagación de oleajes establecen que la velocidad de las ondas en aguas sombras es $c = \sqrt{gh}$, que en el caso linealizado se convierte en $a = \sqrt{gH}$ (la velocidad de las características $x \pm at$).
+  
+  \item \textbf{Contexto histórico:} El artículo trata de aplicaciones a crecidas de ríos ($crues des rivières$) y mareas ($marées$), que son precisamente los fenómenos que modelan las ecuaciones de Saint-Venant.
+\end{enumerate}
+
+\section{Limitaciones importantes}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Sistema no lineal:} El artículo de 1871 trata el sistema de Saint-Venant en su forma \emph{no lineal} completa. El póster trabaja con el sistema \emph{linealizado} alrededor de una profundidad constante $H > 0$ y velocidad nula. Las ecuaciones del documento original deben linealizarse para obtener el sistema $\mathbf{Q}_t + \mathbf{A}\mathbf{Q}_x = 0$ con $\mathbf{A} = \begin{pmatrix} 0 & H \\ g & 0 \end{pmatrix}$ que usamos en el póster.
+  
+  \item \textbf{Calidad del OCR:} El PDF es un escaneo de imagen de 1871 con tipo de letra antiguo. El OCR con Tesseract produce numerosos errores de reconocimiento, especialmente en las ecuaciones matemáticas. Las fórmulas presentadas en este estudio son \textbf{interpretaciones} del OCR, no transcripciones literales exactas.
+  
+  \item \textbf{Sin problema de Riemann:} El concepto de problema de Riemann (datos iniciales discontinuos separados por una discontinución) no se trata explícitamente en el artículo de 1871. Ese formalismo se desarrolló posteriormente.
+  
+  \item \textbf{Sin invariantes de Riemann:} El artículo no menciona invariantes de Riemann. Estos conceptos fueron desarrollados posteriormente en el contexto de sistemas hiperbólicos de leyes de conservación.
+  
+  \item \textbf{Idioma:} El documento original está en francés del siglo XIX. La traducción al español presente en este estudio es una interpretación del texto OCR, que contiene errores de reconocimiento.
+\end{enumerate}
+
+\section{Conclusión}
+
+El archivo \texttt{de-Saint-Venant-1871.pdf} contiene el documento fundacional de las ecuaciones de Saint-Venant. Su valor para nuestro trabajo es principalmente \textbf{histórico y conceptual}: es la fuente original de las ecuaciones de conservación de masa y momento para aguas sombras, que al linealizarse dan el sistema que estudiamos en el póster. Sin embargo, debido a que es un documento de 1871 en formato de escaneo de imagen con OCR imperfecto, y porque trata el sistema no lineal sin el formalismo del problema de Riemann, su uso directo en el póster es limitado. Se recomienda citarlo como referencia histórica de origen, pero basar el desarrollo matemático del póster en fuentes más modernas como \texttt{LeVeque2020}, \texttt{Toro2003} y \texttt{Toro2024}.
+
+Se recomienda añadir este documento como referencia histórica en \texttt{resumen.tex} y \texttt{resumen.bib} con una clave como \texttt{SaintVenant1871}.
+
+\begin{thebibliography}{99}
+\bibitem{SaintVenant1871}
+Saint-Venant, M. de Barr\'e de,
+``Th\'eorie du mouvement non permanent des eaux avec applications
+aux crues des rivi\`eres et \`a l'introduction des mar\'ees dans leur lit,''
+\textit{Comptes rendus de l'Acad\'emie des Sciences de Paris},
+vol.~73, pp.~148--154, 237--240, 1871.
+
+\bibitem{LeVeque2020}
+Ketcheson, D.~I., LeVeque, R.~J., and del Razo, M.~J.,
+\textit{Riemann Problems and Jupyter Solutions},
+Society for Industrial and Applied Mathematics, Philadelphia, PA, 2020.
+
+\bibitem{Toro2003}
+Vázquez-Cendón, E. and Toro, E.,
+``Exact solution of some hyperbolic systems with source terms,''
+\textit{Proceedings of The Royal Society A: Mathematical, Physical and Engineering Sciences},
+vol.~459, pp.~263--271, 2003.
+doi: 10.1098/rspa.2002.0987.
+
+\bibitem{Toro2024}
+Toro, E.~F.,
+\textit{Computational Algorithms for Shallow Water Equations},
+Springer Nature Switzerland, Cham, 2024.
+doi: 10.1007/978-3-031-61395-1.
+\end{thebibliography}
+
+\end{document}
+

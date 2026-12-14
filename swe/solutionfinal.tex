@@ -1,0 +1,682 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'out', 'pdf', 'run.xml']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'out', 'run.xml']
+% arara: --> }
+\PassOptionsToClass{answers}{exam}
+\input{preamble}
+\addbibresource{referencesfinal.bib}
+\usepackage{graphicx}
+\usepackage{caption}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\textwidth}{\includegraphics[width=2.8cm]{logouni}}\hfill
+\parbox[c]{1\textwidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfil\qquad\qquad\qquad\textbf{Ciclo 2026-I}}
+}
+
+\begin{center}\bfseries\large
+	Solución del Examen Final de Métodos Numéricos para EDPs \\
+	(Ejercicios asignados a Carlos Alonso Aznarán Laos)
+\end{center}
+
+\vspace{-0.3cm}
+\hrulefill
+\vspace{-2.5mm}
+\rule{16.5cm}{0.8mm}
+
+\begin{questions}
+
+	% ----------------------------------------------------
+	% PREGUNTA 1
+	% ----------------------------------------------------
+	\setcounter{question}{0}
+	\question \textbf{[Sistemas hiperbólicos lineales]}
+
+	Demuestre la Proposición~\ref{prop:2.9}.
+
+	\setcounter{proposition}{8}
+	\begin{proposition}\label{prop:2.9}
+		Si $\symbf{A}$ es la matriz de coeficientes del sistema
+		hiperbólico
+		\begin{equation}
+			\diffp{\symbf{Q}}{t}+
+			\symbf{A}
+			\diffp{\symbf{Q}}{x}=
+			\symbf{S}
+			\left(\symbf{Q}\left(x,t\right)\right)
+			\text{ en }
+			\mathbb{R}\times
+			\left(0,\infty\right)
+		\end{equation}
+		donde
+		\begin{equation*}
+			\symbf{Q}=
+			\begin{bmatrix}
+				q_{1}  \\
+				\vdots \\
+				q_{i}  \\
+				\vdots \\
+				q_{N}
+			\end{bmatrix},\quad
+			\symbf{A}=
+			\begin{bmatrix}
+				a_{11} & \cdots & a_{1i} & \cdots & a_{1N} \\
+				\vdots & \ddots & \ddots & \ddots & \vdots \\
+				a_{i1} & \cdots & a_{ii} & \cdots & a_{iN} \\
+				\vdots & \ddots & \ddots & \ddots & \vdots \\
+				a_{N1} & \cdots & a_{Ni} & \cdots & a_{NN}
+			\end{bmatrix},\quad
+			\symbf{S}\left(\symbf{Q}\right)=
+			\begin{bmatrix}
+				s_{1}  \\
+				\vdots \\
+				s_{i}  \\
+				\vdots \\
+				s_{N}
+			\end{bmatrix},
+		\end{equation*}
+		con condición inicial
+		\begin{math}
+			\symbf{Q}\left(x,0\right)=
+			\symbf{Q}^{\left(0\right)}
+			\left(x\right)
+		\end{math},
+		entonces
+		\begin{math}
+			\symbf{A}=
+			\symbf{R}\Lambda\symbf{R}^{-1}
+		\end{math}
+		o
+		\begin{math}
+			\Lambda=
+			\symbf{R}^{-1}
+			\symbf{A}
+			\symbf{R}
+		\end{math}.
+		En este caso, se dice que $\symbf{A}$ es
+		\emph{diagonalizable} y, en consecuencia, el sistema es
+		\emph{diagonalizable}.
+
+		Aquí la matriz
+		\begin{math}
+			\symbf{R}=
+			\left[
+				\symbf{R}_{1},
+				\dotsc,
+				\symbf{R}_{i},
+				\dotsc,
+				\symbf{R}_{N}
+				\right]
+		\end{math},
+		cuyas columnas son los autovectores derechos de $\symbf{A}$ y
+		la matriz diagonal
+		\begin{math}
+			\Lambda=
+			\operatorname{diag}
+			\left(\lambda_{1},\dotsc,\lambda_{N}\right)
+		\end{math}
+		formada por los autovalores.
+	\end{proposition}
+
+	\begin{solution}
+		\textbf{Demostración:}
+
+		Por definición de la teoría de ecuaciones diferenciales parciales hiperbólicas, un sistema de primer orden con coeficiente de matriz constante $\symbf{A} \in \mathbb{R}^{N \times N}$ de la forma:
+		\[
+			\diffp{\symbf{Q}}{t} + \symbf{A} \diffp{\symbf{Q}}{x} = \symbf{S}(\symbf{Q})
+		\]
+		se clasifica como \emph{hiperbólico} si y solo si la matriz $\symbf{A}$ cumple las siguientes dos propiedades algebraicas:
+		\begin{enumerate}[1.]
+			\item Todos los autovalores $\lambda_1, \lambda_2, \dots, \lambda_N$ de la matriz $\symbf{A}$ son reales.
+			\item Existe un conjunto completo de $N$ autovectores derechos $\symbf{R}_1, \symbf{R}_2, \dots, \symbf{R}_N \in \mathbb{R}^N$ correspondientes a dichos autovalores que son linealmente independientes.
+		\end{enumerate}
+
+		A partir de estas hipótesis fundamentales, procedemos con la construcción matricial:
+		Sea la matriz $\symbf{R} \in \mathbb{R}^{N \times N}$ definida por columnas utilizando los autovectores derechos de $\symbf{A}$:
+		\[
+			\symbf{R} = \begin{bmatrix} \symbf{R}_1 & \symbf{R}_2 & \dots & \symbf{R}_N \end{bmatrix}
+		\]
+		y sea la matriz diagonal $\Lambda \in \mathbb{R}^{N \times N}$ definida como:
+		\[
+			\Lambda = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_N) = \begin{bmatrix}
+				\lambda_1 & 0         & \dots  & 0         \\
+				0         & \lambda_2 & \dots  & 0         \\
+				\vdots    & \vdots    & \ddots & \vdots    \\
+				0         & 0         & \dots  & \lambda_N
+			\end{bmatrix}
+		\]
+		Por definición de autovalor y autovector, para cada componente $i \in \{1, 2, \dots, N\}$ se satisface la relación lineal:
+		\[
+			\symbf{A}\symbf{R}_i = \lambda_i \symbf{R}_i
+		\]
+		Multiplicando la matriz $\symbf{A}$ por la matriz $\symbf{R}$ obtenemos:
+		\[
+			\symbf{A}\symbf{R} = \symbf{A} \begin{bmatrix} \symbf{R}_1 & \symbf{R}_2 & \dots & \symbf{R}_N \end{bmatrix}
+			= \begin{bmatrix} \symbf{A}\symbf{R}_1 & \symbf{A}\symbf{R}_2 & \dots & \symbf{A}\symbf{R}_N \end{bmatrix}
+			= \begin{bmatrix} \lambda_1 \symbf{R}_1 & \lambda_2 \symbf{R}_2 & \dots & \lambda_N \symbf{R}_N \end{bmatrix}
+		\]
+		Por otro lado, evaluando el producto matricial de $\symbf{R}$ por la derecha con la matriz diagonal $\Lambda$:
+		\[
+			\symbf{R}\Lambda = \begin{bmatrix} \symbf{R}_1 & \symbf{R}_2 & \dots & \symbf{R}_N \end{bmatrix} \begin{bmatrix}
+				\lambda_1 & 0         & \dots  & 0         \\
+				0         & \lambda_2 & \dots  & 0         \\
+				\vdots    & \vdots    & \ddots & \vdots    \\
+				0         & 0         & \dots  & \lambda_N
+			\end{bmatrix}
+			= \begin{bmatrix} \lambda_1 \symbf{R}_1 & \lambda_2 \symbf{R}_2 & \dots & \lambda_N \symbf{R}_N \end{bmatrix}
+		\]
+		Al comparar ambas expresiones, se deduce la identidad:
+		\begin{equation}\label{eq:eigen_matrix}
+			\symbf{A}\symbf{R} = \symbf{R}\Lambda
+		\end{equation}
+
+		Puesto que el conjunto de columnas de la matriz $\symbf{R}$ está conformado por autovectores que son linealmente independientes, las columnas son linealmente independientes. Esto implica que la matriz $\symbf{R}$ tiene rango completo ($N$) y es, por lo tanto, invertible. Es decir, existe la matriz inversa única $\symbf{R}^{-1}$ tal que $\symbf{R}\symbf{R}^{-1} = \symbf{R}^{-1}\symbf{R} = \symbf{I}_N$.
+
+		Multiplicando la ecuación~\eqref{eq:eigen_matrix} por la derecha por $\symbf{R}^{-1}$:
+		\[
+			\symbf{A}\symbf{R}\symbf{R}^{-1} = \symbf{R}\Lambda\symbf{R}^{-1} \implies \symbf{A} = \symbf{R}\Lambda\symbf{R}^{-1}
+		\]
+		Multiplicando alternativamente la ecuación~\eqref{eq:eigen_matrix} por la izquierda por $\symbf{R}^{-1}$:
+		\[
+			\symbf{R}^{-1}\symbf{A}\symbf{R} = \symbf{R}^{-1}\symbf{R}\Lambda \implies \Lambda = \symbf{R}^{-1}\symbf{A}\symbf{R}
+		\]
+		Esto demuestra que la matriz de coeficientes $\symbf{A}$ es diagonalizable y, en consecuencia, el sistema hiperbólico lineal también lo es. Q.E.D.
+	\end{solution}
+
+	% ----------------------------------------------------
+	% PREGUNTA 8
+	% ----------------------------------------------------
+	\setcounter{question}{7}
+	\question \textbf{[Ecuaciones lineales de aguas poco profundas]}
+
+	Considere el ejemplo del problema de Riemann de la sección
+	3.6.5 de~\cite{Toro2024} definido por los parámetros
+	$H=\qty{10}{\meter}$,
+	$g=\qty{9.8}{\meter\per\second\squared}$ (de modo que la
+	celeridad es $a=\qty{9.9}{\meter\per\second}$), con condiciones
+	iniciales $\eta_{L}=\qty{1.0}{\meter}$,
+	$\eta_{R}=\qty{0.1}{\meter}$,
+	$v_{L}=\qty{0.0}{\meter\per\second}$,
+	$v_{R}=\qty{0.0}{\meter\per\second}$ y la discontinuidad inicial
+	ubicada en $x_{0}=\qty{500}{\meter}$ en el intervalo
+	$\left[0,1000\right]\unit{\meter}$.
+	Implemente en Python la solución exacta de este problema y
+	grafique los perfiles de la elevación de la superficie libre
+	$\eta\left(x,t\right)$ y la velocidad $v\left(x,t\right)$ para un
+	tiempo de salida $T_{\text{out}}=\qty{25}{\second}$.
+
+	\begin{solution}
+		\textbf{Solución Analítica y Simulación en Python:}
+
+		El sistema unidimensional linealizado de aguas poco profundas se expresa como:
+		\[
+			\diffp{\symbf{Q}}{t} + \symbf{A}\diffp{\symbf{Q}}{x} = 0, \quad \text{con } \symbf{Q} = \begin{bmatrix} \eta \\ v \end{bmatrix}, \quad \symbf{A} = \begin{bmatrix} 0 & H \\ g & 0 \end{bmatrix}
+		\]
+
+		\textbf{1. Autovalores y celeridad:}
+		El polinomio característico de la matriz $\symbf{A}$ es:
+		\[
+			\det(\symbf{A} - \lambda\symbf{I}) = \lambda^2 - gH = 0 \implies \lambda_{1,2} = \pm a, \quad \text{donde } a = \sqrt{gH}
+		\]
+		Sustituyendo $H = 10\unit{\meter}$ y $g = 9.8\unit{\meter\per\second\squared}$ obtenemos la velocidad de las ondas (celeridad):
+		\[
+			a = \sqrt{9.8 \cdot 10} = \sqrt{98} \approx 9.8995\unit{\meter\per\second} \approx 9.9\unit{\meter\per\second}
+		\]
+		Los dos autovalores reales $\lambda_1 = -a$ y $\lambda_2 = a$ representan la propagación de ondas hacia la izquierda y la derecha, respectivamente.
+
+		\textbf{2. Autovectores derechos:}
+		Para $\lambda_1 = -a$, el autovector derecho $\symbf{R}_1$ cumple $(\symbf{A} + a\symbf{I})\symbf{R}_1 = \symbf{0}$:
+		\[
+			\begin{bmatrix} a & H \\ g & a \end{bmatrix}\symbf{R}_1 = \symbf{0} \implies \symbf{R}_1 = \begin{bmatrix} 1 \\ -a/H \end{bmatrix}
+		\]
+		Para $\lambda_2 = a$, el autovector derecho $\symbf{R}_2$ cumple $(\symbf{A} - a\symbf{I})\symbf{R}_2 = \symbf{0}$:
+		\[
+			\begin{bmatrix} -a & H \\ g & -a \end{bmatrix}\symbf{R}_2 = \symbf{0} \implies \symbf{R}_2 = \begin{bmatrix} 1 \\ a/H \end{bmatrix}
+		\]
+
+		\textbf{3. Determinación de los coeficientes de salto:}
+		La solución exacta $\symbf{Q}(x,t)$ en la región central (Star Region, $\symbf{Q}^*$) se obtiene mediante la descomposición de la diferencia de estados iniciales:
+		\[
+			\symbf{Q}_R - \symbf{Q}_L = \delta_1 \symbf{R}_1 + \delta_2 \symbf{R}_2
+		\]
+		\[
+			\begin{bmatrix} \eta_R - \eta_L \\ v_R - v_L \end{bmatrix} = \delta_1 \begin{bmatrix} 1 \\ -a/H \end{bmatrix} + \delta_2 \begin{bmatrix} 1 \\ a/H \end{bmatrix}
+		\]
+		Esto produce el sistema de dos ecuaciones algebraicas lineales:
+		\[
+			\begin{cases}
+				\delta_1 + \delta_2 = \eta_R - \eta_L \\
+				-\frac{a}{H}\delta_1 + \frac{a}{H}\delta_2 = v_R - v_L \implies -\delta_1 + \delta_2 = \frac{H}{a}(v_R - v_L)
+			\end{cases}
+		\]
+		Resolviendo para $\delta_1$ y $\delta_2$:
+		\[
+			\delta_1 = \frac{1}{2}(\eta_R - \eta_L) - \frac{1}{2}\frac{H}{a}(v_R - v_L)
+		\]
+		\[
+			\delta_2 = \frac{1}{2}(\eta_R - \eta_L) + \frac{1}{2}\frac{H}{a}(v_R - v_L)
+		\]
+
+		\textbf{4. Solución en la región intermedia $\symbf{Q}^* = [\eta^*, v^*]^\top$:}
+		La solución en la región intermedia que conecta a través de la onda 1 se define como:
+		\[
+			\symbf{Q}^* = \symbf{Q}_L + \delta_1 \symbf{R}_1
+		\]
+		Sustituyendo los valores de $\delta_1$ y $\symbf{R}_1$:
+		\[
+			\eta^* = \eta_L + \delta_1 = \frac{1}{2}(\eta_L + \eta_R) - \frac{1}{2}\frac{H}{a}(v_R - v_L)
+		\]
+		\[
+			v^* = v_L - \frac{a}{H}\delta_1 = \frac{1}{2}(v_L + v_R) - \frac{1}{2}\frac{a}{H}(\eta_R - \eta_L)
+		\]
+		Sustituyendo los parámetros numéricos ($\eta_L = 1.0\unit{\meter}$, $\eta_R = 0.1\unit{\meter}$, $v_L = v_R = 0.0\unit{\meter\per\second}$):
+		\[
+			\eta^* = \frac{1}{2}(1.0 + 0.1) - 0 = 0.55\unit{\meter}
+		\]
+		\[
+			v^* = 0 - \frac{1}{2}\frac{9.9}{10}(0.1 - 1.0) = -\frac{0.99}{2}(-0.9) = 0.4455\unit{\meter\per\second}
+		\]
+
+		\textbf{5. Frentes de onda a $T_{\text{out}} = 25\unit{\second}$:}
+		Las ondas se desplazan desde $x_0 = 500\unit{\meter}$ con velocidad $\pm a$:
+		\[
+			x_{w1} = x_0 - a T_{\text{out}} = 500 - 9.9 \cdot 25 = 252.5\unit{\meter}
+		\]
+		\[
+			x_{w2} = x_0 + a T_{\text{out}} = 500 + 9.9 \cdot 25 = 747.5\unit{\meter}
+		\]
+		Por lo tanto, los perfiles analíticos para $t = 25\unit{\second}$ son:
+		\[
+			\eta(x, 25) = \begin{cases}
+				1.0\unit{\meter}  & \text{si } 0 \le x \le 252.5\unit{\meter}    \\
+				0.55\unit{\meter} & \text{si } 252.5 < x < 747.5\unit{\meter}    \\
+				0.1\unit{\meter}  & \text{si } 747.5 \le x \le 1000\unit{\meter}
+			\end{cases}
+		\]
+		\[
+			v(x, 25) = \begin{cases}
+				0.0\unit{\meter\per\second}    & \text{si } 0 \le x \le 252.5\unit{\meter}    \\
+				0.4455\unit{\meter\per\second} & \text{si } 252.5 < x < 747.5\unit{\meter}    \\
+				0.0\unit{\meter\per\second}    & \text{si } 747.5 \le x \le 1000\unit{\meter}
+			\end{cases}
+		\]
+
+		En la Figura~\ref{fig:riemann_sol} se muestran los perfiles graficados a partir del script de Python.
+
+		\begin{center}
+			\includegraphics[width=0.75\textwidth]{riemann_sol.png}
+			\captionof{figure}{Solución exacta para la elevación del nivel libre del agua $\eta(x,t)$ y la velocidad $v(x,t)$ en $T_{\text{out}} = 25\unit{\second}$ con $x_0 = 500\unit{\meter}$.}
+			\label{fig:riemann_sol}
+		\end{center}
+
+		\textbf{Código fuente en Python:}
+
+		El programa implementa la función que calcula la solución exacta del problema de Riemann para las ecuaciones linealizadas de aguas poco profundas, utilizando la descomposición en autovalores y autovectores de la matriz de coeficientes.
+
+		\inputminted[
+			firstline=1,
+			lastline=4,
+			breaklines,
+			fontsize=\footnotesize,
+			numbersep=5pt,
+			frame=single,
+			framesep=2mm
+		]{python}{verify_carlos.py}
+
+
+		\inputminted[
+			firstline=7,
+			lastline=127,
+			breaklines,
+			fontsize=\footnotesize,
+			firstnumber=7,
+			numbersep=5pt,
+			frame=single,
+			framesep=2mm
+		]{python}{verify_carlos.py}
+
+		El programa muestra la rutina de graficación que genera la Figura~\ref{fig:riemann_sol}.
+
+		\inputminted[
+			firstline=130,
+			lastline=181,
+			breaklines,
+			fontsize=\footnotesize,
+			firstnumber=130,
+			numbersep=5pt,
+			frame=single,
+			framesep=2mm
+		]{python}{verify_carlos.py}
+	\end{solution}
+
+	% ----------------------------------------------------
+	% PREGUNTA 15
+	% ----------------------------------------------------
+	\setcounter{question}{14}
+	\question \textbf{[Ondas elementales en aguas poco profundas]}
+
+	A partir de la Definición~\ref{def:5.1}, deduzca la relación~\eqref{eq:5.16}.
+
+	\setcounter{definition}{0}
+	\begin{definition}[Invariantes de Riemann generalizados]\label{def:5.1}
+		Los invariantes de Riemann generalizados son relaciones que se cumplen a través de la estructura de ondas simples asociadas al campo característico $\lambda_i(\symbf{Q})$, y están determinados por el siguiente sistema de $N-1$ ecuaciones diferenciales ordinarias en el espacio de fase:
+		\begin{equation}\label{eq:5.7}
+			\diff{w_1}{r_1^{(i)}}=
+			\diff{w_2}{r_2^{(i)}}=\cdots=
+			\diff{w_N}{r_N^{(i)}},
+		\end{equation}
+		donde $\symbf{R}^{(i)} = [r_1^{(i)}, r_2^{(i)}, \dots, r_N^{(i)}]^{\top}$ es el autovector derecho correspondiente a $\lambda_i$.
+	\end{definition}
+	A partir de la definición anterior aplicada al campo característico $\lambda_1 = u - a$ para el sistema no lineal de aguas poco profundas escrito en variables conservativas $\symbf{Q} = [h, hu, h\psi]^{\top}$, demuestre que a través de la estructura de una onda de rarefacción simple izquierda se satisface:
+	\begin{equation}\label{eq:5.16}
+		u + 2a = \text{constante}.
+	\end{equation}
+
+	\begin{solution}
+		\textbf{Demostración:}
+
+		Consideremos el sistema no lineal de aguas poco profundas en variables de conservación $\symbf{Q} = [q_1, q_2, q_3]^\top$ donde:
+		\[
+			w_1 = q_1 = h, \quad w_2 = q_2 = hu, \quad w_3 = q_3 = h\psi
+		\]
+		Aquí $h$ es el espesor de la capa de fluido, $u$ es la componente de la velocidad del fluido y $\psi$ es un escalar pasivo.
+
+		Para el autovalor característico $\lambda_1 = u - a$, donde $a = \sqrt{gh}$ es la celeridad de las ondas de gravedad, el autovector derecho correspondiente (adecuadamente escalado) expresado en términos de las variables conservativas de fase es:
+		\[
+			\symbf{R}^{(1)} = \begin{bmatrix} r_1^{(1)} \\ r_2^{(1)} \\ r_3^{(1)} \end{bmatrix} = \begin{bmatrix} 1 \\ u - a \\ \psi \end{bmatrix}
+		\]
+
+		Aplicando la definición de invariantes generalizados de Riemann (Definición~\ref{def:5.1}) para el primer campo característico, obtenemos el sistema de ecuaciones diferenciales ordinarias:
+		\begin{equation}\label{eq:riemann_inv_system}
+			\frac{dh}{1} = \frac{d(hu)}{u - a} = \frac{d(h\psi)}{\psi}
+		\end{equation}
+
+		Para deducir la relación~\eqref{eq:5.16}, igualamos la primera y la segunda razón en~\eqref{eq:riemann_inv_system}:
+		\[
+			dh = \frac{d(hu)}{u - a} \implies (u - a)dh = d(hu)
+		\]
+
+		Dado que las variables $h$ y $u$ son funciones a lo largo de la estructura de la onda, aplicamos la regla de diferenciación del producto para expandir la diferencial del momento lineal $d(hu)$:
+		\[
+			d(hu) = h\,du + u\,dh
+		\]
+		Sustituyendo esto en la ecuación anterior:
+		\[
+			(u - a)dh = h\,du + u\,dh \implies u\,dh - a\,dh = h\,du + u\,dh
+		\]
+
+		Al restar el término común $u\,dh$ en ambos miembros de la ecuación, obtenemos la relación diferencial simple:
+		\begin{equation}\label{eq:diff_relation}
+			-a\,dh = h\,du \implies du + a\frac{dh}{h} = 0
+		\end{equation}
+
+		Ahora relacionamos la diferencial del espesor $dh$ con la diferencial de la celeridad $da$. Puesto que $a = \sqrt{gh}$, elevando al cuadrado se tiene $a^2 = gh$. Diferenciando esta ecuación obtenemos:
+		\[
+			2a\,da = g\,dh
+		\]
+		Como $g = a^2 / h$, podemos escribir:
+		\[
+			2a\,da = \frac{a^2}{h}\,dh \implies 2\,da = a\frac{dh}{h} \implies \frac{dh}{h} = 2\frac{da}{a}
+		\]
+
+		Sustituyendo esta relación de $\frac{dh}{h}$ en la ecuación diferencial~\eqref{eq:diff_relation}:
+		\[
+			du + a\left(2\frac{da}{a}\right) = 0 \implies du + 2\,da = 0
+		\]
+
+		Integrando esta relación diferencial ordinaria en el espacio de fase a lo largo de la familia de curvas características $\lambda_1$:
+		\[
+			\int (du + 2\,da) = \text{constante} \implies u + 2a = \text{constante}
+		\]
+		Esta constante permanece invariable a través de la estructura de una onda de rarefacción simple izquierda (asociada al autovalor $\lambda_1 = u - a$). Q.E.D.
+	\end{solution}
+
+	% ----------------------------------------------------
+	% PREGUNTA 22
+	% ----------------------------------------------------
+	\setcounter{question}{21}
+	\question \textbf{[Nociones sobre métodos numéricos]}
+
+	Demuestre formalmente, utilizando desarrollos en series de Taylor, que para la ecuación de advección lineal $\diffp{q}{t} + \lambda \diffp{q}{x} = 0$ con $c = \frac{\lambda \Delta t}{\Delta x}$ el número de Courant, el esquema de Lax-Wendroff:
+	\begin{equation}\label{eq:9.53}
+		q_i^{n+1} = q_i^n - \frac{c}{2}(q_{i+1}^n - q_{i-1}^n) + \frac{c^2}{2}(q_{i+1}^n - 2q_i^n + q_{i-1}^n)
+	\end{equation}
+	es de segundo orden de precisión tanto en tiempo como en espacio.
+
+	\begin{solution}
+		\textbf{Demostración:}
+
+		Para demostrar formalmente la precisión del esquema de Lax-Wendroff, evaluamos el error de truncación local (LTE). Sea $q(x,t)$ una solución analítica suficientemente suave de la ecuación diferencial parcial lineal de advección:
+		\begin{equation}\label{eq:pde_advection}
+			\diffp{q}{t} + \lambda \diffp{q}{x} = 0
+		\end{equation}
+		El error de truncación local $T_i^n$ del esquema numérico~\eqref{eq:9.53} se define al sustituir la solución exacta en el esquema y dividir por el paso de tiempo $\Delta t$:
+		\begin{equation}\label{eq:lte_def}
+			T_{i}^{n}=
+			\frac{
+			q(x_i,t_{n+1})-
+			\left[
+			q(x_i, t_n)-
+			\frac{c}{2}(q(x_{i+1}, t_n)-
+			q(x_{i-1}, t_n))+
+			\frac{c^2}{2}(q(x_{i+1}, t_n) - 2q(x_i, t_n) + q(x_{i-1}, t_n))
+			\right]
+			}{\Delta t}
+		\end{equation}
+
+		Procedemos a expandir los términos en series de Taylor en torno al punto discreto $(x_i, t_n)$.
+		Para abreviar la notación, escribiremos $q$ en lugar de $q(x_i, t_n)$, y las derivadas parciales se indicarán mediante subíndices (e.g., $q_t \equiv \diffp{q}{t}(x_i,t_n)$).
+
+		\textbf{1. Expansión en el tiempo:}
+		Expandiendo $q(x_i, t_{n+1})$ en tiempo en torno a $t_n$:
+		\begin{equation}\label{eq:taylor_time}
+			q(x_i, t_{n+1})=
+			q(x_i, t_n + \Delta t)=
+			q+
+			\Delta t q_t+
+			\frac{\Delta t^2}{2}q_{tt}+
+			\frac{\Delta t^3}{6}q_{ttt}+
+			\mathcal{O}(\Delta t^4)
+		\end{equation}
+
+		\textbf{2. Expansiones en el espacio:}
+		Expandiendo $q(x_{i+1}, t_n)$ y $q(x_{i-1}, t_n)$ en espacio en torno a $x_i$:
+		\begin{equation}\label{eq:taylor_space_p}
+			q(x_{i+1}, t_n)=
+			q(x_i + \Delta x, t_n)=
+			q+
+			\Delta x q_x+
+			\frac{\Delta x^2}{2}q_{xx}+
+			\frac{\Delta x^3}{6}q_{xxx}+
+			\frac{\Delta x^4}{24}q_{xxxx}+
+			\mathcal{O}(\Delta x^5)
+		\end{equation}
+		\begin{equation}\label{eq:taylor_space_m}
+			q(x_{i-1}, t_n)=
+			q(x_i - \Delta x, t_n)=
+			q-
+			\Delta x q_x+
+			\frac{\Delta x^2}{2}q_{xx}-
+			\frac{\Delta x^3}{6}q_{xxx}+
+			\frac{\Delta x^4}{24}q_{xxxx}-
+			\mathcal{O}(\Delta x^5)
+		\end{equation}
+
+		\textbf{3. Combinación de los términos espaciales:}
+		Calculamos las diferencias espaciales que aparecen en el esquema:
+		\begin{itemize}
+			\item Diferencia centrada de primer orden:
+			      \begin{equation}\label{eq:diff1}
+				      q(x_{i+1},t_n)-q(x_{i-1},t_n)=
+				      2\Delta x q_x+
+				      \frac{\Delta x^3}{3}q_{xxx}+
+				      \mathcal{O}(\Delta x^5)
+			      \end{equation}
+			\item Diferencia centrada de segundo orden:
+			      \begin{equation}\label{eq:diff2}
+				      q(x_{i+1},t_n)-2q(x_i, t_n)+
+				      q(x_{i-1}, t_n)=
+				      \Delta x^2 q_{xx}+
+				      \frac{\Delta x^4}{12}q_{xxxx}+
+				      \mathcal{O}(\Delta x^6)
+			      \end{equation}
+		\end{itemize}
+
+		\textbf{4. Sustitución de las expansiones en el numerador de $T_i^n$:}
+		Definimos el residuo en el numerador como $\text{Num} = T_i^n \cdot \Delta t$.
+		Sustituyendo~\eqref{eq:taylor_time}, \eqref{eq:diff1} y~\eqref{eq:diff2}:
+		\[
+			\text{Num}=
+			\left(
+			q+
+			\Delta t q_t+
+			\frac{\Delta t^2}{2}q_{tt}+
+			\frac{\Delta t^3}{6}q_{ttt}+
+			\mathcal{O}(\Delta t^4)
+			\right)-
+			q+
+			\frac{c}{2}
+			\left(
+			2\Delta x q_x+
+			\frac{\Delta x^3}{3}q_{xxx}+
+			\mathcal{O}(\Delta x^5)
+			\right)-
+			\frac{c^2}{2}
+			\left(
+			\Delta x^2 q_{xx}+
+			\frac{\Delta x^4}{12}q_{xxxx}+
+			\mathcal{O}(\Delta x^6)
+			\right)
+		\]
+		Reordenando y simplificando los coeficientes de orden inferior:
+		\[
+			\text{Num} = \Delta t q_t + \frac{\Delta t^2}{2}q_{tt} + c \Delta x q_x - \frac{c^2 \Delta x^2}{2}q_{xx} + \frac{\Delta t^3}{6}q_{ttt} + \frac{c \Delta x^3}{6}q_{xxx} - \frac{c^2 \Delta x^4}{24}q_{xxxx} + \mathcal{O}(\Delta t^4 + \Delta x^5)
+		\]
+
+		Usando la definición del número de Courant $c = \frac{\lambda \Delta t}{\Delta x}$, reescribimos los términos espaciales en términos del paso de tiempo $\Delta t$:
+		\[
+			c \Delta x = \lambda \Delta t \quad \text{y} \quad c^2 \Delta x^2 = \lambda^2 \Delta t^2
+		\]
+		Sustituyendo estas relaciones en la expresión del residuo:
+		\begin{equation}\label{eq:residue_simplified}
+			\text{Num} = \Delta t (q_t + \lambda q_x) + \frac{\Delta t^2}{2}(q_{tt} - \lambda^2 q_{xx}) + \frac{\Delta t^3}{6}q_{ttt} + \frac{\lambda \Delta t \Delta x^2}{6}q_{xxx} - \frac{\lambda^2 \Delta t^2 \Delta x^2}{24}q_{xxxx} + \mathcal{O}(\Delta t^4 + \Delta x^5)
+		\end{equation}
+
+		\textbf{5. Aplicación del procedimiento de Cauchy-Kovalevskaya:}
+		Dado que la solución analítica $q(x,t)$ satisface la ecuación de advección lineal~\eqref{eq:pde_advection}, podemos expresar las derivadas de orden superior en el tiempo como derivadas en el espacio:
+		\[
+			q_t = -\lambda q_x
+		\]
+		Diferenciando con respecto al tiempo y usando la simetría de derivadas mixtas:
+		\[
+			q_{tt} = \diffp{}{t}(q_t) = \diffp{}{t}(-\lambda q_x) = -\lambda \diffp{^2 q}{t\partial x} = -\lambda \diffp{}{x}(q_t) = -\lambda \diffp{}{x}(-\lambda q_x) = \lambda^2 q_{xx}
+		\]
+		De manera análoga, para la tercera derivada temporal, diferenciamos $q_{tt}$ respecto a $t$ y utilizamos nuevamente el intercambio en el orden de las derivadas mixtas y la ecuación de advección:
+		\[
+			q_{ttt} = \diffp{}{t}(q_{tt}) = \diffp{}{t}(\lambda^2 q_{xx}) = \lambda^2 \diffp{^3 q}{t\partial x^2} = \lambda^2 \diffp{^2}{x^2}(q_t) = \lambda^2 \diffp{^2}{x^2}(-\lambda q_x) = -\lambda^3 q_{xxx}
+		\]
+
+		Sustituyendo estas identidades en~\eqref{eq:residue_simplified}, observamos la cancelación exacta de los términos de orden inferior en $\Delta t$:
+		\begin{itemize}
+			\item Término de orden $\Delta t$: $q_t + \lambda q_x = -\lambda q_x + \lambda q_x = 0$.
+			\item Término de orden $\Delta t^2$: $q_{tt} - \lambda^2 q_{xx} = \lambda^2 q_{xx} - \lambda^2 q_{xx} = 0$.
+		\end{itemize}
+
+		Por lo tanto, la expresión para el residuo se reduce a:
+		\[
+			\text{Num} = \frac{\Delta t^3}{6}(-\lambda^3 q_{xxx}) + \frac{\lambda \Delta t \Delta x^2}{6}q_{xxx} + \mathcal{O}(\Delta t^4 + \Delta t^2 \Delta x^2 + \Delta x^5)
+		\]
+		Factorizando los términos de menor orden restantes:
+		\[
+			\text{Num} = \frac{\lambda \Delta t \Delta x^2}{6} \left( 1 - \frac{\lambda^2 \Delta t^2}{\Delta x^2} \right) q_{xxx} + \mathcal{O}(\Delta t^4 + \Delta t^2 \Delta x^2 + \Delta x^5)
+		\]
+		\[
+			\text{Num} = \frac{\lambda \Delta t \Delta x^2}{6} (1 - c^2) q_{xxx} + \mathcal{O}(\Delta t^4 + \Delta t^2 \Delta x^2 + \Delta x^5)
+		\]
+
+		\textbf{6. Análisis del orden de precisión (Error de Truncación Local):}
+		Dividiendo el residuo $\text{Num}$ entre el paso temporal $\Delta t$ para obtener $T_i^n$:
+		\[
+			T_i^n = \frac{\lambda \Delta x^2}{6} (1 - c^2) q_{xxx} + \mathcal{O}(\Delta t^3 + \Delta t \Delta x^2 + \Delta x^5 / \Delta t)
+		\]
+		En el análisis de convergencia bajo refinamiento de malla, el número de Courant $c$ se mantiene constante, lo que prescribe una relación lineal entre los pasos de discretización $\Delta t = \mathcal{O}(\Delta x)$. Al aplicar esta condición:
+		\[
+			T_i^n = \frac{\lambda \Delta x^2}{6} (1 - c^2) q_{xxx} + \mathcal{O}(\Delta x^3) = \mathcal{O}(\Delta x^2) = \mathcal{O}(\Delta t^2)
+		\]
+
+		Dado que el error de truncación local dominante es de orden cuadrático, es decir, $T_i^n = \mathcal{O}(\Delta t^2 + \Delta x^2)$, se concluye que el esquema de Lax-Wendroff es formalmente de \textbf{segundo orden de precisión tanto en tiempo como en espacio}. Q.E.D.
+
+		\textbf{7. Validación Numérica:}
+		Para corroborar este análisis teórico, en la Figura~\ref{fig:lw_conv} se muestra el estudio de convergencia numérico realizado mediante la resolución de la ecuación de advección lineal con condición inicial sinusoidal suave en una malla periódica unitaria. La tasa de convergencia calculada en norma $L_2$ es exactamente de $2.00$, lo cual confirma la exactitud matemática de segundo orden del método.
+
+		\begin{center}
+			\includegraphics[width=0.6\textwidth]{lax_wendroff_conv.png}
+			% \captionof{figure}{Estudio numérico de convergencia en norma $L_2$ para el esquema de Lax-Wendroff a $T = 1.0$ con $c = 0.5$ y condición inicial suave $q(x,0) = \sin(2\pi x)$, demostrando una pendiente asintótica igual a $2.00$ (segundo orden).}
+			\label{fig:lw_conv}
+		\end{center}
+
+		\textbf{Código fuente en Python:}
+
+		El programa implementa el esquema de Lax-Wendroff para la ecuación de advección lineal con condiciones de contorno periódicas, calculando el error $L_2$ respecto a la solución exacta.
+
+		\inputminted[
+			firstline=184,
+			lastline=238,
+			breaklines,
+			fontsize=\footnotesize,
+			firstnumber=184,
+			numbersep=5pt,
+			frame=single,
+			framesep=2mm
+		]{python}{verify_carlos.py}
+		% \caption{Implementación del esquema de Lax-Wendroff para la ecuación de advección lineal.}
+
+		El programa realiza el estudio de convergencia ejecutando el solver para mallas de distinto tamaño y genera la Figura~\ref{fig:lw_conv}.
+
+		\inputminted[
+			firstline=241,
+			lastline=315,
+			breaklines,
+			fontsize=\footnotesize,
+			firstnumber=241,
+			numbersep=5pt,
+			frame=single,
+			framesep=2mm
+		]{python}{verify_carlos.py}
+		% \caption{Estudio de convergencia numérica del esquema de Lax-Wendroff (generación de la Figura~\ref{fig:lw_conv}).}
+	\end{solution}
+
+\end{questions}
+
+\nocite{*}
+\printbibliography[title={Referencias},heading=bibintoc]
+
+\vfill
+\begin{flushright}\bfseries
+	Lima, 10 de julio de 2026.
+\end{flushright}
+
+\end{document}
